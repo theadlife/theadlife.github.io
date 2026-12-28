@@ -102,7 +102,67 @@ button:hover{background:#4b7134}
  border-radius:12px;
  border:2px solid var(--border);
 }
-@media(max-width:600px){
+
+.admin-layout{
+ display:flex;
+ gap:22px;
+ align-items:flex-start;
+}
+.sidebar{
+ width:230px;
+ min-width:230px;
+ min-height:600px;
+ padding:24px 16px;
+ background:#355b24;
+ border-radius:16px;
+ position:sticky;
+ top:15px;
+}
+.sidebar h2{
+ color:#fff4d5;
+ margin:0 0 5px;
+}
+.sidebar p{
+ color:#dce8c4;
+ font-size:11px;
+ letter-spacing:2px;
+ margin-bottom:30px;
+}
+.sidebar a{
+ display:block;
+ padding:13px;
+ margin:8px 0;
+ color:#fff;
+ text-decoration:none;
+ border-radius:9px;
+}
+.sidebar a:hover{
+ background:#52763b;
+}
+.dashboard-main{
+ flex:1;
+ min-width:0;
+}
+@media(max-width:700px){
+ .admin-layout{
+  display:block;
+ }
+ .sidebar{
+  width:100%;
+  min-width:0;
+  min-height:auto;
+  position:static;
+  margin-bottom:18px;
+ }
+ .sidebar a{
+  display:inline-block;
+  margin:4px 2px;
+  padding:10px;
+  font-size:13px;
+ }
+}
+
+ @media(max-width:600px){
  main{padding:12px}
  .card{padding:16px}
  header{padding:18px}

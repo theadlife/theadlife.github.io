@@ -10,7 +10,17 @@
 *{box-sizing:border-box}body{margin:0;background:#10251b;color:#f5f2e8;font-family:Georgia,serif}
 nav{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff25;font:700 16px Arial;letter-spacing:2px}
 nav span{color:#a9ca91}nav a{color:#e8efdf;text-decoration:none;font-size:12px;letter-spacing:1px}
-.hero{min-height:78vh;padding:12vh 8%;display:flex;align-items:center;background:linear-gradient(90deg,#07180f88,#10251b22),url('ad-home-banner.png') center/cover no-repeat}
+  .hero{
+  padding:0;
+  min-height:0;
+  display:block;
+  background:none;
+}
+.hero img{
+  display:block;
+  width:100%;
+  height:auto;
+}
 .content{max-width:650px}.tag{font:700 11px Arial;letter-spacing:4px;color:#b9d89e}
 h1{font-size:clamp(48px,8vw,88px);line-height:.98;font-weight:500;margin:22px 0}h1 em{color:#b9d89e}
 p{font:16px/1.8 Arial,sans-serif;color:#e0e9dc;max-width:560px}

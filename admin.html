@@ -459,7 +459,9 @@ uploadVideo.onclick = async () => {
   } catch (error) {
     photoStatus.textContent = "Unable to load photos: " + error.message;
   }
-}async function loadAdminVideos() {
+}
+ 
+ async function loadAdminVideos() {
   try {
     const snapshot = await getDocs(collection(db, "siteVideos"));
     videoGallery.replaceChildren();

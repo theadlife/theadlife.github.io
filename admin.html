@@ -219,23 +219,8 @@ button:hover{background:#4b7134}
 </div>
 
 <div class="card" id="videos">
-  <h3>AD. Life Video Studio</h3>
-
-  <p>Upload and manage your videos.</p>
-
-  <input
-    type="file"
-    id="videoFile"
-    accept="video/*"
-  >
-
-  <button id="uploadVideo">
-    Upload Video
-  </button>
-
-  <div id="videoStatus"></div>
-
-  <div id="videoGallery"></div>
+<h3>Video Studio</h3>
+<p>YouTube Shorts and video management will be added here.</p>
 </div>
 
 <div class="card" id="story">
@@ -346,92 +331,7 @@ uploadPhoto.onclick = async () => {
         method: "POST",
         body: formData
       }
-    
-        );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error?.message || "Upload failed");
-    }
-
-    photoStatus.textContent = "Photo uploaded successfully!";
-
-    const img = document.createElement("img");
-    img.src = result.secure_url;
-    img.alt = file.name;
-    img.style.width = "140px";
-    img.style.margin = "8px";
-
-    photoGallery.append(img);
-
-  } catch (error) {
-    photoStatus.textContent = "Upload failed: " + error.message;
-  } finally {
-    uploadPhoto.disabled = false;
- }  
- };
- 
- const videoFile = document.getElementById("videoFile");
-const uploadVideo = document.getElementById("uploadVideo");
- console.log("Video button:", uploadVideo);
-const videoStatus = document.getElementById("videoStatus");
-const videoGallery = document.getElementById("videoGallery");
-
-uploadVideo.onclick = async () => {
-   alert("Video button clicked");
-  const file = videoFile.files[0];
-
-  if (!file) {
-    videoStatus.textContent = "Please choose a video first.";
-    return;
-  }
-
-  if (!file.type.startsWith("video/")) {
-    videoStatus.textContent = "Please choose a video.";
-    return;
-  }
-
-  uploadVideo.disabled = true;
-  videoStatus.textContent = "Uploading video...";
-
-  try {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", uploadPreset);
-
-    const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${cloudName}/video/upload`,
-      {
-        method: "POST",
-        body: formData
-      }
     );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error?.message || "Upload failed");
-    }
-
-    await addDoc(collection(db, "siteVideos"), {
-      url: result.secure_url,
-      publicId: result.public_id,
-      name: file.name,
-      createdAt: serverTimestamp()
-    });
-
-    videoStatus.textContent = "Video uploaded successfully!";
-    videoFile.value = "";
-
-    await loadAdminVideos();
-
-  } catch (error) {
-    videoStatus.textContent = "Upload failed: " + error.message;
-  } finally {
-    uploadVideo.disabled = false;
-  }
-};
 
     const result = await response.json();
 
@@ -445,6 +345,23 @@ uploadVideo.onclick = async () => {
       name: file.name,
       createdAt: serverTimestamp()
     });
+
+    photoStatus.textContent = "Photo uploaded successfully!";
+    photoFile.value = "";
+
+    const img = document.createElement("img");
+    img.src = result.secure_url;
+    img.alt = file.name;
+    img.style.width = "140px";
+    img.style.margin = "8px";
+
+    photoGallery.append(img);
+
+  } catch (error) {
+    photoStatus.textContent = "Upload failed: " + error.message;
+  } finally {
+    uploadPhoto.disabled = false;
+  }
 };async function loadAdminPhotos() {
   try {
     const snapshot = await getDocs(collection(db, "sitePhotos"));
@@ -466,29 +383,6 @@ uploadVideo.onclick = async () => {
 
   } catch (error) {
     photoStatus.textContent = "Unable to load photos: " + error.message;
-  }
-}
- 
- async function loadAdminVideos() {
-  try {
-    const snapshot = await getDocs(collection(db, "siteVideos"));
-    videoGallery.replaceChildren();
-
-    snapshot.forEach(item => {
-      const video = item.data();
-      if (!video.url) return;
-
-      const player = document.createElement("video");
-      player.src = video.url;
-      player.controls = true;
-      player.style.width = "100%";
-      player.style.maxWidth = "400px";
-
-      videoGallery.appendChild(player);
-    });
-
-  } catch (error) {
-    videoStatus.textContent = "Unable to load videos: " + error.message;
   }
 }
 
@@ -539,9 +433,7 @@ onAuthStateChanged(auth, async user => {
 
  login.style.display = "none";
  dashboard.style.display = "block";
- await loadAdminPhotos();
-await loadAdminVideos();
-await loadContent();
+ await loadContent();
 });
 
 document.getElementById("logout").onclick = () => signOut(auth);

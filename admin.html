@@ -456,6 +456,27 @@ uploadVideo.onclick = async () => {
   } catch (error) {
     photoStatus.textContent = "Unable to load photos: " + error.message;
   }
+}async function loadAdminVideos() {
+  try {
+    const snapshot = await getDocs(collection(db, "siteVideos"));
+    videoGallery.replaceChildren();
+
+    snapshot.forEach(item => {
+      const video = item.data();
+      if (!video.url) return;
+
+      const player = document.createElement("video");
+      player.src = video.url;
+      player.controls = true;
+      player.style.width = "100%";
+      player.style.maxWidth = "400px";
+
+      videoGallery.appendChild(player);
+    });
+
+  } catch (error) {
+    videoStatus.textContent = "Unable to load videos: " + error.message;
+  }
 }
 
 const login = document.getElementById("login");

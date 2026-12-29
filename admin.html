@@ -348,8 +348,15 @@ uploadPhoto.onclick = async () => {
       }
     ); 
 
+        );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error?.message || "Upload failed");
+    }
+
     photoStatus.textContent = "Photo uploaded successfully!";
-    photoFile.value = "";
 
     const img = document.createElement("img");
     img.src = result.secure_url;
@@ -363,7 +370,7 @@ uploadPhoto.onclick = async () => {
     photoStatus.textContent = "Upload failed: " + error.message;
   } finally {
     uploadPhoto.disabled = false;
-   
+ }  
  };
  
  const videoFile = document.getElementById("videoFile");

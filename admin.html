@@ -346,7 +346,64 @@ uploadPhoto.onclick = async () => {
         method: "POST",
         body: formData
       }
+    ); const videoFile = document.getElementById("videoFile");
+const uploadVideo = document.getElementById("uploadVideo");
+const videoStatus = document.getElementById("videoStatus");
+const videoGallery = document.getElementById("videoGallery");
+
+uploadVideo.onclick = async () => {
+  const file = videoFile.files[0];
+
+  if (!file) {
+    videoStatus.textContent = "Please choose a video first.";
+    return;
+  }
+
+  if (!file.type.startsWith("video/")) {
+    videoStatus.textContent = "Please choose a video.";
+    return;
+  }
+
+  uploadVideo.disabled = true;
+  videoStatus.textContent = "Uploading video...";
+
+  try {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", uploadPreset);
+
+    const response = await fetch(
+      `https://api.cloudinary.com/v1_1/${cloudName}/video/upload`,
+      {
+        method: "POST",
+        body: formData
+      }
     );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error?.message || "Upload failed");
+    }
+
+    await addDoc(collection(db, "siteVideos"), {
+      url: result.secure_url,
+      publicId: result.public_id,
+      name: file.name,
+      createdAt: serverTimestamp()
+    });
+
+    videoStatus.textContent = "Video uploaded successfully!";
+    videoFile.value = "";
+
+    await loadAdminVideos();
+
+  } catch (error) {
+    videoStatus.textContent = "Upload failed: " + error.message;
+  } finally {
+    uploadVideo.disabled = false;
+  }
+};
 
     const result = await response.json();
 

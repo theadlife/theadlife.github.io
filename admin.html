@@ -346,7 +346,25 @@ uploadPhoto.onclick = async () => {
         method: "POST",
         body: formData
       }
-    ); const videoFile = document.getElementById("videoFile");
+    ); 
+
+    photoStatus.textContent = "Photo uploaded successfully!";
+    photoFile.value = "";
+
+    const img = document.createElement("img");
+    img.src = result.secure_url;
+    img.alt = file.name;
+    img.style.width = "140px";
+    img.style.margin = "8px";
+
+    photoGallery.append(img);
+
+  } catch (error) {
+    photoStatus.textContent = "Upload failed: " + error.message;
+  } finally {
+    uploadPhoto.disabled = false;
+  }
+ const videoFile = document.getElementById("videoFile");
 const uploadVideo = document.getElementById("uploadVideo");
 const videoStatus = document.getElementById("videoStatus");
 const videoGallery = document.getElementById("videoGallery");
@@ -417,23 +435,6 @@ uploadVideo.onclick = async () => {
       name: file.name,
       createdAt: serverTimestamp()
     });
-
-    photoStatus.textContent = "Photo uploaded successfully!";
-    photoFile.value = "";
-
-    const img = document.createElement("img");
-    img.src = result.secure_url;
-    img.alt = file.name;
-    img.style.width = "140px";
-    img.style.margin = "8px";
-
-    photoGallery.append(img);
-
-  } catch (error) {
-    photoStatus.textContent = "Upload failed: " + error.message;
-  } finally {
-    uploadPhoto.disabled = false;
-  }
 };async function loadAdminPhotos() {
   try {
     const snapshot = await getDocs(collection(db, "sitePhotos"));

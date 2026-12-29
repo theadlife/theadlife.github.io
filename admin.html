@@ -362,7 +362,29 @@ uploadPhoto.onclick = async () => {
   } finally {
     uploadPhoto.disabled = false;
   }
-};
+};async function loadAdminPhotos() {
+  try {
+    const snapshot = await getDocs(collection(db, "sitePhotos"));
+
+    photoGallery.replaceChildren();
+
+    snapshot.forEach(item => {
+      const photo = item.data();
+
+      if (!photo.url) return;
+
+      const img = document.createElement("img");
+      img.src = photo.url;
+      img.alt = photo.name || "AD. Life Photo";
+      img.loading = "lazy";
+
+      photoGallery.appendChild(img);
+    });
+
+  } catch (error) {
+    photoStatus.textContent = "Unable to load photos: " + error.message;
+  }
+}
 
 const login = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");

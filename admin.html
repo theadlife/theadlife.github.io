@@ -527,7 +527,8 @@ onAuthStateChanged(auth, async user => {
  login.style.display = "none";
  dashboard.style.display = "block";
  await loadAdminPhotos();
- await loadContent();
+await loadAdminVideos();
+await loadContent();
 });
 
 document.getElementById("logout").onclick = () => signOut(auth);

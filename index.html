@@ -115,6 +115,43 @@ apiKey: "AIzaSyBOUFphtrJLVdcjmdOdTNQpVwQYqjGpwEM",
   }
 }
 
+ 
+async function loadPublicPhotos() {
+  const gallery = document.getElementById("ad-photo-gallery");
+
+  try {
+    const photoSnapshot = await getDocs(collection(db, "sitePhotos"));
+
+    gallery.replaceChildren();
+
+    photoSnapshot.forEach(item => {
+      const photo = item.data();
+
+      if (!photo.url) return;
+
+      const img = document.createElement("img");
+      img.src = photo.url;
+      img.alt = photo.name || "AD. Life Photo";
+      img.loading = "lazy";
+
+      img.style.width = "100%";
+      img.style.maxWidth = "280px";
+      img.style.height = "220px";
+      img.style.objectFit = "cover";
+      img.style.borderRadius = "12px";
+      img.style.margin = "8px";
+
+      gallery.appendChild(img);
+    });
+
+  } catch (error) {
+    console.error("Photo loading error:", error);
+    gallery.textContent = "Unable to load photos.";
+  }
+}
+
+loadPublicPhotos();
+ 
 loadPublicContent();
 </script>
 

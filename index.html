@@ -1,30 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Ad Life — Advertising, Strategy &amp; Creative Notes</title>
-  <meta name="description" content="A personal website and blog about advertising, creative direction, brand strategy, and digital life." />
+  <title>The Ad Life — Coastal Notes, Stories &amp; Visuals</title>
+  <meta name="description" content="A calm coastal personal blog by The Ad Life featuring stories, photography, short films, and notes on advertising and creative living." />
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
           colors: {
-            obsidian: '#09090b',
-            surface: '#0d0d12',
+            sand: '#FAF8F3',
+            linen: '#FFFFFF',
+            seafoam: '#EDF4F3',
+            driftwood: '#243235',
+            ocean: '#2A6F7D',
+            seaglass: '#8AB0AB',
+            sandgold: '#C8A97E',
           }
         }
       }
@@ -33,431 +37,258 @@
 
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: light;
     }
 
     body {
-      background-color: #09090b;
-      color: #f4f4f5;
+      background-color: #FAF8F3;
+      color: #243235;
       overflow-x: hidden;
     }
 
-    /* Subtle ambient radial glows behind page content */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(600px circle at 15% 10%, rgba(99, 102, 241, 0.14), transparent 60%),
-        radial-gradient(520px circle at 85% 20%, rgba(16, 185, 129, 0.10), transparent 60%),
-        radial-gradient(650px circle at 50% 90%, rgba(139, 92, 246, 0.09), transparent 65%);
+    .coastal-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(36, 50, 53, 0.09);
+      box-shadow: 0 10px 30px -18px rgba(36, 50, 53, 0.16);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
 
-    /* Subtle grid overlay for modern studio depth */
-    .studio-grid {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+    .coastal-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(42, 111, 125, 0.32);
+      box-shadow: 0 20px 38px -20px rgba(42, 111, 125, 0.22);
     }
 
-    /* Refined glassmorphism card */
-    .glass-card {
-      background: rgba(18, 18, 24, 0.62);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .glass-card-hover:hover {
-      transform: translateY(-4px);
-      background: rgba(24, 24, 32, 0.78);
-      border-color: rgba(129, 140, 248, 0.35);
-      box-shadow: 0 20px 45px -20px rgba(99, 102, 241, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.06);
-    }
-
-    /* Gradient text accent */
-    .text-gradient {
-      background: linear-gradient(120deg, #e4e4e7 10%, #a5b4fc 50%, #6ee7b7 95%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    /* Article modal typography */
-    .article-prose p {
-      margin-bottom: 1.25rem;
+    .prose-coastal p {
+      margin-bottom: 1.15rem;
       line-height: 1.8;
-      color: #d4d4d8;
-    }
-    .article-prose h3 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #f4f4f5;
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-    .article-prose blockquote {
-      border-left: 2px solid #818cf8;
-      background: rgba(99, 102, 241, 0.08);
-      padding: 1rem 1.25rem;
-      border-radius: 0 0.75rem 0.75rem 0;
-      margin: 1.75rem 0;
-      color: #e4e4e7;
-      font-style: italic;
-    }
-    .article-prose ul {
-      list-style: disc;
-      padding-left: 1.35rem;
-      margin-bottom: 1.25rem;
-      color: #d4d4d8;
-    }
-    .article-prose li {
-      margin-bottom: 0.5rem;
-      line-height: 1.7;
+      color: #38494d;
     }
 
-    /* Subtle dark scrollbar */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #09090b; }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); }
+    .prose-coastal h4 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: #243235;
+      margin-top: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .prose-coastal blockquote {
+      border-left: 3px solid #C8A97E;
+      background: #EDF4F3;
+      padding: 0.9rem 1.2rem;
+      border-radius: 0 0.75rem 0.75rem 0;
+      margin: 1.4rem 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: #243235;
+    }
+
+    .modal-backdrop {
+      background: rgba(36, 50, 53, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
   </style>
 </head>
 
-<body class="font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-100">
-  <!-- Ambient Background Layers -->
-  <div class="ambient-bg" aria-hidden="true"></div>
-  <div class="studio-grid" aria-hidden="true"></div>
-
+<body class="font-sans antialiased selection:bg-seaglass/35 selection:text-driftwood">
   <!-- =========================================================
-       STICKY GLASS NAVBAR
+       STICKY HEADER
        ========================================================= -->
-  <header class="sticky top-0 z-40 w-full border-b border-white/[0.07] bg-obsidian/70 backdrop-blur-xl">
+  <header class="sticky top-0 z-40 w-full bg-sand/85 backdrop-blur-xl border-b border-driftwood/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Minimalist Wordmark Logo -->
-      <a href="#home" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 p-[1px] shrink-0">
-          <span class="w-full h-full rounded-[7px] bg-obsidian flex items-center justify-center font-mono text-xs font-semibold text-white group-hover:bg-transparent transition-colors">
-            AL
-          </span>
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full bg-seafoam border border-seaglass/60 flex items-center justify-center text-ocean font-serif text-lg font-semibold">
+          A
         </span>
-        <span class="font-semibold tracking-tight text-zinc-100 text-[15px] sm:text-base">
+        <span class="font-serif text-2xl font-semibold tracking-tight text-driftwood group-hover:text-ocean transition-colors">
           The Ad Life
         </span>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
-        <a href="#home" class="hover:text-white transition-colors">Home</a>
-        <a href="#writing" class="hover:text-white transition-colors">Writing</a>
-        <a href="#about" class="hover:text-white transition-colors">About</a>
-        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-driftwood/75">
+        <a href="#stories" class="hover:text-ocean transition-colors">Stories</a>
+        <a href="#photos" class="hover:text-ocean transition-colors">Photos</a>
+        <a href="#videos" class="hover:text-ocean transition-colors">Videos</a>
+        <a href="#about" class="hover:text-ocean transition-colors">About</a>
       </nav>
 
-      <!-- Right Controls: Quick Search Trigger + Mobile Menu -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2.5">
         <button
-          id="navSearchTrigger"
+          id="openAddPostBtn"
           type="button"
-          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs text-zinc-400 hover:text-zinc-100 transition-colors"
-          aria-label="Jump to article search"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ocean hover:bg-driftwood text-linen text-xs sm:text-sm font-medium transition-colors shadow-sm"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
-          </svg>
-          <span class="hidden sm:inline">Search</span>
-          <kbd class="hidden sm:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-zinc-400 border border-white/[0.06]">/</kbd>
+          <span>+ Add Post</span>
         </button>
-
         <button
-          id="mobileMenuBtn"
+          id="mobileNavBtn"
           type="button"
-          class="md:hidden p-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-zinc-300 hover:text-white"
-          aria-label="Toggle navigation menu"
+          class="md:hidden p-2 rounded-lg border border-driftwood/15 text-driftwood hover:bg-seafoam"
+          aria-label="Toggle menu"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-white/[0.07] bg-obsidian/95 backdrop-blur-xl px-4 py-3 space-y-1 text-sm">
-      <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/[0.06] hover:text-white">Home</a>
-      <a href="#writing" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/[0.06] hover:text-white">Writing</a>
-      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/[0.06] hover:text-white">About</a>
-      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/[0.06] hover:text-white">Contact</a>
+    <div id="mobileNav" class="hidden md:hidden border-t border-driftwood/10 bg-sand px-4 py-3 space-y-1 text-sm text-driftwood/80">
+      <a href="#stories" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-seafoam">Stories</a>
+      <a href="#photos" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-seafoam">Photos</a>
+      <a href="#videos" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-seafoam">Videos</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-seafoam">About</a>
     </div>
   </header>
 
-  <main class="relative z-10">
+  <main id="top">
     <!-- =========================================================
-         1. HERO SECTION
+         HERO WITH SVG WAVE DIVIDER
          ========================================================= -->
-    <section id="home" class="pt-20 pb-16 sm:pt-28 sm:pb-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <!-- Status Pill -->
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] text-xs font-mono text-zinc-300 mb-7">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-            </span>
-            Personal Blog &amp; Creative Log
+    <section class="relative pt-14 sm:pt-20 bg-gradient-to-b from-seafoam/80 via-sand to-sand">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <p class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-linen border border-seaglass/50 text-xs font-medium tracking-wide text-ocean mb-6">
+              <span class="w-2 h-2 rounded-full bg-sandgold"></span>
+              theadlife.github.io &bull; Calm Personal Journal
+            </p>
+            <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-driftwood leading-[1.05] mb-5">
+              Slow mornings, sharp ads, and <em class="italic text-ocean font-medium">salt-air</em> reflections.
+            </h1>
+            <p class="text-base sm:text-lg text-driftwood/75 leading-relaxed max-w-xl mb-8">
+              An unhurried personal blog by <strong>The Ad Life</strong> collecting essays on brand strategy, coastal photography, short films, and everyday moments worth keeping.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#stories" class="px-5 py-3 rounded-full bg-driftwood hover:bg-ocean text-linen text-sm font-medium transition-colors">
+                Read Stories
+              </a>
+              <a href="#photos" class="px-5 py-3 rounded-full bg-linen hover:bg-seafoam border border-driftwood/15 text-driftwood text-sm font-medium transition-colors">
+                Browse Photos
+              </a>
+            </div>
           </div>
 
-          <!-- Bold Headline -->
-          <h1 class="text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.035em] leading-[1.06] text-white mb-6">
-            Notes on advertising,
-            <span class="text-gradient">creative direction</span>,
-            and modern digital life.
-          </h1>
-
-          <!-- Concise Intro -->
-          <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl mb-9">
-            Welcome to <strong class="text-zinc-200 font-medium">The Ad Life</strong>—a quiet corner of the internet where I dissect campaigns, unpack brand strategy, and write honest essays about staying creative in a noisy world.
-          </p>
-
-          <!-- CTAs -->
-          <div class="flex flex-wrap items-center gap-3.5">
-            <a
-              href="#writing"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-obsidian font-semibold text-sm hover:bg-zinc-200 transition-colors shadow-[0_0_25px_rgba(255,255,255,0.12)]"
-            >
-              Read Latest Writing
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-            <a
-              href="#contact"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] text-zinc-200 font-medium text-sm transition-colors"
-            >
-              Get in Touch
-            </a>
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden coastal-card p-2.5 bg-linen">
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+                alt="Calm sunlit shoreline and seafoam waves"
+                onerror="this.src='https://placehold.co/900x700/EDF4F3/243235?text=The+Ad+Life+Coast'"
+                class="w-full h-72 sm:h-80 object-cover rounded-2xl"
+              />
+              <div class="flex items-center justify-between px-3 pt-3 pb-1 text-xs text-driftwood/65">
+                <span>Shoreline Field Notes</span>
+                <span class="text-sandgold font-medium">Issue 04</span>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+
+      <!-- Subtle SVG Wave Divider -->
+      <div class="w-full overflow-hidden leading-none text-sand" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-16">
+          <path
+            d="M0 36C240 76 480 0 720 36C960 72 1200 10 1440 36V72H0V36Z"
+            fill="#EDF4F3"
+            fill-opacity="0.55"
+          />
+        </svg>
       </div>
     </section>
 
     <!-- =========================================================
-         2. FEATURED / LATEST WRITING (BLOG SECTION)
+         STORIES SECTION
          ========================================================= -->
-    <section id="writing" class="py-16 sm:py-24 border-t border-white/[0.06]">
+    <section id="stories" class="py-16 sm:py-24 bg-seafoam/45 border-y border-driftwood/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Header & Search -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9">
           <div>
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-indigo-400 mb-2">Writing</p>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Latest Essays &amp; Notes</h2>
+            <p class="text-xs uppercase tracking-[0.2em] text-ocean font-semibold mb-2">Journal</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-driftwood">Stories &amp; Essays</h2>
           </div>
 
-          <!-- Live Search Input -->
-          <div class="relative w-full md:w-72">
-            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
-            </svg>
-            <input
-              id="searchInput"
-              type="search"
-              placeholder="Search articles..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.09] text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-indigo-500/60 focus:bg-white/[0.06] transition-colors"
-            />
-          </div>
+          <div class="flex flex-wrap items-center gap-2" id="storyFilters" role="tablist" aria-label="Filter stories"></div>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div id="categoryFilters" class="flex flex-wrap items-center gap-2 mb-10" role="tablist" aria-label="Filter articles by category"></div>
-
-        <!-- Responsive Articles Grid -->
-        <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-        <!-- Empty State -->
-        <div id="emptyState" class="hidden glass-card rounded-2xl p-12 text-center">
-          <p class="text-lg font-semibold text-zinc-200 mb-1">No matching articles found</p>
-          <p class="text-sm text-zinc-500 mb-5">Try a different keyword or reset the category filter.</p>
-          <button
-            id="resetFiltersBtn"
-            type="button"
-            class="px-4 py-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-xs font-mono text-zinc-200 transition-colors"
-          >
-            Reset Filters
-          </button>
-        </div>
+        <div id="storiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
     <!-- =========================================================
-         4. ABOUT SECTION
+         PHOTOS GALLERY SECTION
          ========================================================= -->
-    <section id="about" class="py-16 sm:py-24 border-t border-white/[0.06]">
+    <section id="photos" class="py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <!-- Left: Sleek Monogram Profile Card -->
-          <div class="lg:col-span-4">
-            <div class="glass-card rounded-2xl p-6 sm:p-7">
-              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 p-[1.5px] mb-5">
-                <div class="w-full h-full rounded-[14.5px] bg-surface flex items-center justify-center font-mono text-xl font-semibold text-white">
-                  AL
-                </div>
-              </div>
-              <h3 class="text-xl font-bold text-white tracking-tight">The Ad Life</h3>
-              <p class="font-mono text-xs text-zinc-500 mt-1 mb-5">theadlife.github.io</p>
-
-              <div class="pt-4 border-t border-white/[0.08] space-y-2.5 text-xs font-mono text-zinc-400">
-                <div class="flex items-center justify-between">
-                  <span class="text-zinc-500">Focus</span>
-                  <span class="text-zinc-200">Ads &amp; Strategy</span>
-                </div>
-                <div class="flex items-center justify-between">
-                  <span class="text-zinc-500">Format</span>
-                  <span class="text-zinc-200">Essays &amp; Notes</span>
-                </div>
-                <div class="flex items-center justify-between">
-                  <span class="text-zinc-500">Status</span>
-                  <span class="text-emerald-400">Writing Weekly</span>
-                </div>
-              </div>
-            </div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-sandgold font-semibold mb-2">Visual Archive</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-driftwood">Coastal Photos</h2>
           </div>
+          <p class="text-sm text-driftwood/65">Click any frame to open the calm lightbox.</p>
+        </div>
 
-          <!-- Right: Bio & Bento Interests Strip -->
-          <div class="lg:col-span-8">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400 mb-2">About</p>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-6">
-              Observing the craft behind brands that actually stick.
+        <div id="photosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIDEOS SHOWCASE SECTION
+         ========================================================= -->
+    <section id="videos" class="py-16 sm:py-24 bg-seafoam/55 border-y border-driftwood/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-ocean font-semibold mb-2">Motion</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-driftwood">Short Films &amp; Reels</h2>
+          </div>
+          <p class="text-sm text-driftwood/65">Play MP4 clips or add your own video links.</p>
+        </div>
+
+        <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT SECTION
+         ========================================================= -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="coastal-card rounded-3xl p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <p class="text-xs uppercase tracking-[0.2em] text-ocean font-semibold mb-2">About</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-driftwood mb-4">
+              Why The Ad Life exists
             </h2>
-
-            <div class="space-y-4 text-zinc-400 leading-relaxed text-[15px] sm:text-base mb-8">
-              <p>
-                I started <strong class="text-zinc-200 font-medium">The Ad Life</strong> as a personal notebook for the ideas that linger after closing a browser tab—clever headlines, smart positioning, creative direction missteps, and everyday moments worth writing down.
-              </p>
-              <p>
-                Whether you work inside an agency, run a brand, or just enjoy dissecting why certain stories resonate with people, this space is built for clear thinking without the usual industry jargon.
-              </p>
-            </div>
-
-            <!-- Bento-style Focus Areas Strip -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="glass-card rounded-xl p-4">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-indigo-400 mb-1">01 &bull; Brand Strategy</p>
-                <p class="text-sm text-zinc-300">Finding the sharp, human truth underneath crowded markets.</p>
-              </div>
-              <div class="glass-card rounded-xl p-4">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 mb-1">02 &bull; Copywriting</p>
-                <p class="text-sm text-zinc-300">Stripping out filler so every headline earns its space.</p>
-              </div>
-              <div class="glass-card rounded-xl p-4">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-violet-400 mb-1">03 &bull; Digital Campaigns</p>
-                <p class="text-sm text-zinc-300">Breaking down what works on screens and in the real world.</p>
-              </div>
-              <div class="glass-card rounded-xl p-4">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 mb-1">04 &bull; Everyday Observations</p>
-                <p class="text-sm text-zinc-300">Personal reflections on creativity, taste, and focus.</p>
-              </div>
-            </div>
+            <p class="text-driftwood/75 leading-relaxed mb-4">
+              Advertising often rewards volume over stillness. This site is my personal counterbalance: a quiet place to keep essays on positioning, frames from morning walks, and short video studies.
+            </p>
+            <p class="text-driftwood/75 leading-relaxed">
+              Use <strong>+ Add Post</strong> anytime to draft new stories, photos, or videos in your browser, then export JSON when you want to bake them directly into <code class="px-1.5 py-0.5 rounded bg-seafoam text-ocean text-xs">index.html</code>.
+            </p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         5. NEWSLETTER & CONTACT SECTION
-         ========================================================= -->
-    <section id="contact" class="py-16 sm:py-24 border-t border-white/[0.06]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Newsletter Card -->
-          <div class="glass-card rounded-2xl p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
-            <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
-            <div>
-              <p class="font-mono text-xs uppercase tracking-[0.2em] text-indigo-400 mb-2">Newsletter</p>
-              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-3">
-                Get new dispatches in your inbox.
-              </h2>
-              <p class="text-sm sm:text-[15px] text-zinc-400 leading-relaxed mb-8">
-                Occasional essays on advertising, strategy, and creative work. No noise, no spam—unsubscribe anytime.
-              </p>
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-seafoam/80 p-5 border border-seaglass/40">
+              <p class="font-serif text-3xl font-semibold text-ocean" id="statStories">0</p>
+              <p class="text-xs text-driftwood/70 mt-1">Stories Published</p>
             </div>
-
-            <form id="newsletterForm" novalidate class="space-y-3 relative z-10">
-              <div class="flex flex-col sm:flex-row gap-3">
-                <input
-                  id="newsletterEmail"
-                  type="email"
-                  placeholder="you@domain.com"
-                  class="flex-1 px-4 py-3 rounded-xl bg-obsidian/70 border border-white/[0.1] text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-indigo-500/70 transition-colors"
-                />
-                <button
-                  type="submit"
-                  class="px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm transition-colors whitespace-nowrap"
-                >
-                  Subscribe
-                </button>
-              </div>
-              <p id="newsletterError" class="hidden font-mono text-xs text-rose-400"></p>
-            </form>
-          </div>
-
-          <!-- Contact Card -->
-          <div class="glass-card rounded-2xl p-7 sm:p-9">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400 mb-2">Contact</p>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">Say hello</h2>
-            <p class="text-sm text-zinc-400 mb-6">Have a thought on a post or want to collaborate? Drop a note.</p>
-
-            <form id="contactForm" novalidate class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="contactName" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Name</label>
-                  <input
-                    id="contactName"
-                    type="text"
-                    placeholder="Your name"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/70 border border-white/[0.1] text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/70 transition-colors"
-                  />
-                  <p id="contactNameError" class="hidden font-mono text-[11px] text-rose-400 mt-1"></p>
-                </div>
-                <div>
-                  <label for="contactEmail" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Email</label>
-                  <input
-                    id="contactEmail"
-                    type="email"
-                    placeholder="you@domain.com"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/70 border border-white/[0.1] text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/70 transition-colors"
-                  />
-                  <p id="contactEmailError" class="hidden font-mono text-[11px] text-rose-400 mt-1"></p>
-                </div>
-              </div>
-
-              <div>
-                <label for="contactMessage" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Message</label>
-                <textarea
-                  id="contactMessage"
-                  rows="3"
-                  placeholder="Write your message..."
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/70 border border-white/[0.1] text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/70 transition-colors resize-none"
-                ></textarea>
-                <p id="contactMessageError" class="hidden font-mono text-[11px] text-rose-400 mt-1"></p>
-              </div>
-
-              <button
-                type="submit"
-                class="px-5 py-2.5 rounded-xl bg-white text-obsidian hover:bg-zinc-200 font-semibold text-sm transition-colors"
-              >
-                Send Message
-              </button>
-            </form>
+            <div class="rounded-2xl bg-sand p-5 border border-sandgold/40">
+              <p class="font-serif text-3xl font-semibold text-driftwood" id="statPhotos">0</p>
+              <p class="text-xs text-driftwood/70 mt-1">Photo Frames</p>
+            </div>
+            <div class="rounded-2xl bg-sand p-5 border border-sandgold/40">
+              <p class="font-serif text-3xl font-semibold text-driftwood" id="statVideos">0</p>
+              <p class="text-xs text-driftwood/70 mt-1">Video Notes</p>
+            </div>
+            <div class="rounded-2xl bg-seafoam/80 p-5 border border-seaglass/40">
+              <p class="font-serif text-xl font-semibold text-ocean">GitHub Pages</p>
+              <p class="text-xs text-driftwood/70 mt-1">Single-file ready</p>
+            </div>
           </div>
         </div>
       </div>
@@ -465,499 +296,554 @@
   </main>
 
   <!-- =========================================================
-       6. MINIMALIST FOOTER
+       FOOTER
        ========================================================= -->
-  <footer class="relative z-10 border-t border-white/[0.06] py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-      <div class="font-mono">&copy; 2026 The Ad Life</div>
-
-      <div class="flex flex-wrap items-center justify-center gap-5 font-mono">
-        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">X / Twitter</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">LinkedIn</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">Instagram</a>
-        <a href="https://github.com/theadlife" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">GitHub</a>
+  <footer class="border-t border-driftwood/10 bg-linen py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-driftwood/70">
+      <div>
+        <span class="font-serif text-lg font-semibold text-driftwood">The Ad Life</span>
+        <span class="mx-2 text-sandgold">&bull;</span>
+        <span>&copy; 2026 The Ad Life. All rights reserved.</span>
       </div>
-
-      <a href="#home" class="font-mono text-zinc-400 hover:text-white transition-colors">Back to top &uarr;</a>
+      <div class="flex items-center gap-5 text-xs">
+        <a href="https://github.com/theadlife" target="_blank" rel="noopener noreferrer" class="hover:text-ocean transition-colors">GitHub</a>
+        <button id="footerExportBtn" type="button" class="hover:text-ocean transition-colors">Export Data</button>
+        <a href="#top" class="hover:text-ocean transition-colors">Back to top &uarr;</a>
+      </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       3. INTERACTIVE ARTICLE READER MODAL
+       STORY READER MODAL
        ========================================================= -->
-  <div
-    id="articleModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-6 bg-black/75 backdrop-blur-md opacity-0 transition-opacity duration-200"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalTitle"
-  >
-    <div
-      id="modalPanel"
-      class="relative w-full h-full sm:h-auto sm:max-h-[90vh] max-w-3xl bg-[#0e0e14]/95 border-0 sm:border border-white/[0.1] sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden transform translate-y-4 transition-transform duration-200"
-    >
-      <!-- Reading Progress Bar -->
-      <div class="w-full h-1 bg-white/[0.06] shrink-0">
-        <div id="readingProgress" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 w-0 transition-[width] duration-75"></div>
+  <div id="storyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-linen border border-driftwood/15 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-10 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <span id="storyModalMeta" class="text-xs uppercase tracking-wider text-ocean font-semibold"></span>
+        <button id="closeStoryModal" type="button" class="px-3 py-1.5 rounded-full bg-seafoam text-driftwood text-xs font-medium hover:bg-seaglass/40">Close</button>
       </div>
+      <h3 id="storyModalTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-driftwood mb-5"></h3>
+      <div id="storyModalBody" class="prose-coastal text-base"></div>
+    </div>
+  </div>
 
-      <!-- Modal Top Bar -->
-      <div class="px-5 sm:px-8 py-4 border-b border-white/[0.07] flex items-center justify-between gap-4 shrink-0">
-        <div class="flex items-center gap-3 font-mono text-xs">
-          <span id="modalCategory" class="px-2.5 py-1 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/25"></span>
-          <span id="modalReadTime" class="text-zinc-500"></span>
-        </div>
-
-        <button
-          id="closeModalBtn"
-          type="button"
-          class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors"
-          aria-label="Close article reader"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- =========================================================
+       PHOTO LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-linen border border-driftwood/15 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-driftwood/10">
+        <p id="photoModalCaption" class="text-sm font-medium text-driftwood"></p>
+        <button id="closePhotoModal" type="button" class="px-3 py-1 rounded-full bg-seafoam text-driftwood text-xs font-medium">Close</button>
       </div>
-
-      <!-- Scrollable Article Body -->
-      <div id="modalScroll" class="overflow-y-auto px-6 sm:px-10 py-8">
-        <time id="modalDate" class="block font-mono text-xs text-zinc-500 mb-3"></time>
-        <h2 id="modalTitle" class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-[1.15] mb-5"></h2>
-
-        <!-- Tags -->
-        <div id="modalTags" class="flex flex-wrap gap-2 mb-8"></div>
-
-        <article id="modalContent" class="article-prose text-[15.5px] sm:text-base"></article>
-
-        <!-- Modal Footer Controls -->
-        <div class="mt-10 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-          <button
-            id="modalCloseFooterBtn"
-            type="button"
-            class="px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-mono text-zinc-300 transition-colors"
-          >
-            Close
-          </button>
-          <button
-            id="modalNextBtn"
-            type="button"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-mono font-medium text-white transition-colors"
-          >
-            Next Article &rarr;
-          </button>
-        </div>
+      <div class="bg-sand p-3 sm:p-5 flex items-center justify-center">
+        <img id="photoModalImg" src="" alt="" class="max-h-[72vh] w-auto rounded-2xl object-contain" />
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       TOAST NOTIFICATION
+       VIDEO PLAYER MODAL
        ========================================================= -->
-  <div
-    id="toast"
-    class="fixed bottom-6 right-6 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#16161f] border border-emerald-500/35 text-sm text-zinc-100 shadow-2xl"
-    role="status"
-    aria-live="polite"
-  >
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toastText">Done</span>
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-linen border border-driftwood/15 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-driftwood/10">
+        <p id="videoModalTitle" class="text-sm font-semibold text-driftwood"></p>
+        <button id="closeVideoModal" type="button" class="px-3 py-1 rounded-full bg-seafoam text-driftwood text-xs font-medium">Close</button>
+      </div>
+      <div class="p-4 sm:p-6 bg-driftwood">
+        <video id="videoModalPlayer" controls class="w-full max-h-[65vh] rounded-2xl bg-black"></video>
+      </div>
+    </div>
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: EASY-TO-EDIT BLOG_POSTS & INTERACTIVITY
+       3-TAB '+ ADD POST' & EXPORT/COPY JSON MODAL
        ========================================================= -->
+  <div id="addPostModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-sand border border-driftwood/15 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-ocean font-semibold">Studio</p>
+          <h3 class="font-serif text-3xl font-semibold text-driftwood">Add Post &amp; Export Data</h3>
+        </div>
+        <button id="closeAddPostModal" type="button" class="px-3 py-1.5 rounded-full bg-linen border border-driftwood/15 text-driftwood text-xs font-medium">Close</button>
+      </div>
+
+      <!-- 3 Tabs -->
+      <div class="grid grid-cols-3 gap-2 p-1 rounded-2xl bg-seafoam mb-6 text-xs sm:text-sm font-medium">
+        <button type="button" data-tab="story" class="post-tab py-2 rounded-xl bg-linen text-driftwood shadow-sm">Story</button>
+        <button type="button" data-tab="photo" class="post-tab py-2 rounded-xl text-driftwood/70 hover:text-driftwood">Photo</button>
+        <button type="button" data-tab="video" class="post-tab py-2 rounded-xl text-driftwood/70 hover:text-driftwood">Video</button>
+      </div>
+
+      <form id="addPostForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Title / Caption</label>
+          <input id="postTitle" type="text" required placeholder="e.g., Morning Tide & Copywriting" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm focus:outline-none focus:border-ocean" />
+        </div>
+
+        <div id="storyFields" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Category</label>
+              <select id="storyCategory" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm">
+                <option>Advertising</option>
+                <option>Strategy</option>
+                <option>Coast Life</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Read Time</label>
+              <input id="storyReadTime" type="text" value="4 min read" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Excerpt</label>
+            <input id="storyExcerpt" type="text" placeholder="Short summary for the card..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Story Body</label>
+            <textarea id="storyBody" rows="4" placeholder="Write your essay..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm"></textarea>
+          </div>
+        </div>
+
+        <div id="photoFields" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Photo URL</label>
+            <input id="photoUrl" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Location / Note</label>
+            <input id="photoLocation" type="text" placeholder="e.g., North Cove, 6:15 AM" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
+          </div>
+        </div>
+
+        <div id="videoFields" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Video URL (MP4)</label>
+            <input id="videoUrl" type="url" placeholder="https://.../clip.mp4" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Poster Image URL (Optional)</label>
+            <input id="videoPoster" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-ocean hover:bg-driftwood text-linen text-sm font-medium transition-colors">
+            Publish to Browser
+          </button>
+          <button type="button" id="resetDefaultDataBtn" class="text-xs text-driftwood/60 hover:text-driftwood underline">
+            Reset Default Posts
+          </button>
+        </div>
+      </form>
+
+      <!-- Export / Copy JSON Tools for baking into index.html -->
+      <div class="mt-7 pt-6 border-t border-driftwood/12 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-driftwood/75">Bake Into index.html (JSON)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="copyJsonBtn" class="px-3 py-1.5 rounded-lg bg-linen border border-driftwood/15 text-xs font-medium text-driftwood hover:bg-seafoam">
+              Copy JSON
+            </button>
+            <button type="button" id="downloadJsonBtn" class="px-3 py-1.5 rounded-lg bg-driftwood text-linen text-xs font-medium hover:bg-ocean">
+              Export JSON
+            </button>
+          </div>
+        </div>
+        <textarea id="jsonPreview" readonly rows="5" class="w-full p-3 rounded-xl bg-linen border border-driftwood/15 font-mono text-[11px] text-driftwood/80"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[60] hidden px-4 py-3 rounded-full bg-driftwood text-linen text-xs font-medium shadow-xl">
+    <span id="toastMsg">Saved</span>
+  </div>
+
   <script>
-    // Easily add, edit, or remove your posts in this array:
-    const BLOG_POSTS = [
-      {
-        id: 'clarity-beats-cleverness',
-        title: 'Why Clarity Almost Always Beats Cleverness in Ads',
-        category: 'Advertising',
-        date: 'Dec 22, 2026',
-        readTime: '5 min read',
-        tags: ['copywriting', 'headlines', 'strategy'],
-        excerpt: 'A clever pun might win a nod from fellow creatives, but a clear promise wins attention from real people scrolling past.',
-        content: `
-          <p>Every creative team has fallen in love with a line that only makes sense after a ten-second pause. The trouble is, audiences rarely give an ad more than two.</p>
-          <p>When a headline tries too hard to prove how smart the brand is, the actual message gets buried underneath wordplay.</p>
-          <blockquote>"Clarity isn't the opposite of creativity—it's the fastest route for a creative idea to actually land."</blockquote>
-          <h3>A Quick Filter Before Shipping</h3>
-          <ul>
-            <li>Read the headline once without looking at the visual. Does the point still come through?</li>
-            <li>Cut every adjective that could apply to any competitor in the same category.</li>
-            <li>Test whether you would actually say the sentence out loud in conversation.</li>
-          </ul>
-          <p>The best campaigns still surprise us—they just do it with sharp observations instead of riddles.</p>
-        `
-      },
-      {
-        id: 'positioning-is-subtraction',
-        title: 'Positioning Is Mostly the Art of What You Leave Out',
-        category: 'Strategy',
-        date: 'Dec 14, 2026',
-        readTime: '6 min read',
-        tags: ['positioning', 'branding', 'clarity'],
-        excerpt: 'Most brand decks try to be everything to everyone. Strong strategy starts the moment you decide who you are not for.',
-        content: `
-          <p>It feels safe to list five benefits on a homepage. It feels much riskier to pick one sharp angle and commit to it.</p>
-          <p>Yet the brands people remember effortlessly almost always stand for a single clear idea in the listener's mind.</p>
-          <h3>Three Questions Worth Answering</h3>
-          <ul>
-            <li>What belief does your audience already hold that you can tap into?</li>
-            <li>Which cliché in your industry are you willing to abandon completely?</li>
-            <li>If someone described your brand in one casual sentence, what would you hope they say?</li>
-          </ul>
-          <p>Subtraction feels uncomfortable in the boardroom, which is usually a reliable sign you are getting closer to something distinct.</p>
-        `
-      },
-      {
-        id: 'creative-taste-muscle',
-        title: 'Building Creative Taste in an Era of Infinite Templates',
-        category: 'Creativity',
-        date: 'Dec 03, 2026',
-        readTime: '4 min read',
-        tags: ['taste', 'design', 'direction'],
-        excerpt: 'When polished execution becomes instant and cheap, your eye for what actually feels right becomes your biggest advantage.',
-        content: `
-          <p>Tools keep getting faster at producing decent work. What remains surprisingly hard to automate is knowing <em>why</em> one version feels flat and another feels electric.</p>
-          <p>Taste isn't an innate gift—it's simply what happens when you study great work closely and keep a record of what moves you.</p>
-          <blockquote>"Collect references like a curator, not a hoarder. Always write one sentence about why a piece earned its spot."</blockquote>
-          <p>Over time, those tiny notes quietly become the instincts you lean on during your own projects.</p>
-        `
-      },
-      {
-        id: 'digital-minimalism-for-creatives',
-        title: 'Quiet Inputs Make Better Ideas: Notes on Digital Focus',
-        category: 'Life',
-        date: 'Nov 24, 2026',
-        readTime: '4 min read',
-        tags: ['focus', 'habits', 'digital-life'],
-        excerpt: 'Constant feeds keep your brain busy enough to feel productive, yet rarely quiet enough to think of anything original.',
-        content: `
-          <p>We often treat scrolling as "staying inspired." More often, it just fills the quiet gaps where original connections usually show up.</p>
-          <p>My favorite ideas from this year didn't arrive inside an app—they showed up on unhurried walks, in notebooks, and in conversations with no tabs open.</p>
-          <ul>
-            <li>Protect the first 30 minutes of the morning from algorithmic feeds.</li>
-            <li>Keep a single plain text file or pocket notebook for raw thoughts.</li>
-            <li>Finish reading one long essay before opening five new links.</li>
-          </ul>
-        `
-      },
-      {
-        id: 'anatomy-of-honest-campaign',
-        title: 'Why Slightly Imperfect Campaigns Feel More Trustworthy',
-        category: 'Advertising',
-        date: 'Nov 12, 2026',
-        readTime: '5 min read',
-        tags: ['campaigns', 'authenticity', 'culture'],
-        excerpt: 'Audiences have developed a sharp radar for overly rehearsed polish. A little honesty goes a surprisingly long way.',
-        content: `
-          <p>When every brand sounds like it was smoothed down by the same committee, specificity starts to stand out immediately.</p>
-          <p>The campaigns that earn genuine shares rarely pretend to be flawless. They acknowledge a small, relatable truth everyone else politely ignores.</p>
-          <blockquote>"People don't expect brands to be perfect. They just want to feel like someone real is behind the message."</blockquote>
-        `
-      },
-      {
-        id: 'briefs-that-spark-ideas',
-        title: 'Writing a Creative Brief People Actually Want to Read',
-        category: 'Strategy',
-        date: 'Nov 02, 2026',
-        readTime: '5 min read',
-        tags: ['briefs', 'workflow', 'strategy'],
-        excerpt: 'A great brief fits on one page and leaves room to breathe. Here is how to trim the fluff before kickoff.',
-        content: `
-          <p>Nothing stalls creative momentum faster than a twelve-page document packed with vague goals like "increase engagement among everyone aged 18 to 54."</p>
-          <p>The strongest briefs do just three jobs well: state the real problem, name the exact person we're talking to, and offer one honest human insight.</p>
-          <p>Everything else can live in the appendix—or get deleted altogether.</p>
-        `
+    const STORAGE_KEY = 'the_ad_life_coastal_data_v1';
+
+    const DEFAULT_DATA = {
+      stories: [
+        {
+          id: 'salt-and-clarity',
+          title: 'What the Tide Teaches About Headlines',
+          category: 'Advertising',
+          date: 'Dec 28, 2026',
+          readTime: '4 min read',
+          excerpt: 'Good copy does not fight for attention with five adjectives; it arrives cleanly and leaves room to breathe.',
+          body: '<p>Standing beside calm water makes loud marketing feel strangely fragile. Most campaigns try to shout over every other tab on the screen.</p><blockquote>Clarity is the quietest form of confidence.</blockquote><p>When you write a headline, ask what survives if you remove half the cleverness.</p>'
+        },
+        {
+          id: 'positioning-shoreline',
+          title: 'Choosing One Shore in a Crowded Market',
+          category: 'Strategy',
+          date: 'Dec 18, 2026',
+          readTime: '5 min read',
+          excerpt: 'Positioning is less about listing features and more about deciding which harbor your brand actually calls home.',
+          body: '<p>Brands rarely fail from having too little to say. They blur together because they refuse to turn down adjacent audiences.</p><p>Pick a clear point of view, stay consistent, and let repetition do its slow work.</p>'
+        },
+        {
+          id: 'unhurried-notebooks',
+          title: 'Keeping a Pocket Notebook Away From Feeds',
+          category: 'Coast Life',
+          date: 'Dec 09, 2026',
+          readTime: '3 min read',
+          excerpt: 'A few lines of ink after a morning walk often outlast a hundred saved bookmarks.',
+          body: '<p>Algorithms reward speed, not depth. A small notebook gives half-formed ideas permission to stay gentle until they are ready.</p>'
+        }
+      ],
+      photos: [
+        {
+          id: 'p1',
+          title: 'Pale Seafoam at Dawn',
+          location: 'East Cove',
+          url: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1100&q=80'
+        },
+        {
+          id: 'p2',
+          title: 'Warm Sand Ripples',
+          location: 'South Dunes',
+          url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1100&q=80'
+        },
+        {
+          id: 'p3',
+          title: 'Driftwood & Horizon',
+          location: 'Quiet Point',
+          url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1100&q=80'
+        }
+      ],
+      videos: [
+        {
+          id: 'v1',
+          title: 'Ocean Swell Study — 01',
+          duration: '0:42',
+          poster: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1000&q=80',
+          url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
+        },
+        {
+          id: 'v2',
+          title: 'Late Afternoon Light Notes',
+          duration: '0:58',
+          poster: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=80',
+          url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'
+        }
+      ]
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          stories: Array.isArray(parsed.stories) ? parsed.stories : structuredClone(DEFAULT_DATA.stories),
+          photos: Array.isArray(parsed.photos) ? parsed.photos : structuredClone(DEFAULT_DATA.photos),
+          videos: Array.isArray(parsed.videos) ? parsed.videos : structuredClone(DEFAULT_DATA.videos)
+        };
+      } catch (err) {
+        return structuredClone(DEFAULT_DATA);
       }
-    ];
+    }
 
-    const CATEGORIES = ['All', 'Advertising', 'Strategy', 'Creativity', 'Life'];
-
-    // State
+    let siteData = loadData();
     let activeCategory = 'All';
-    let searchQuery = '';
-    let activeArticleIndex = -1;
+    let activeTab = 'story';
 
-    // DOM References
-    const categoryFilters = document.getElementById('categoryFilters');
-    const articlesGrid = document.getElementById('articlesGrid');
-    const emptyState = document.getElementById('emptyState');
-    const searchInput = document.getElementById('searchInput');
-    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      } catch (err) {
+        showToast('Could not save to localStorage');
+      }
+      syncJsonPreview();
+    }
 
-    // Modal References
-    const articleModal = document.getElementById('articleModal');
-    const modalPanel = document.getElementById('modalPanel');
-    const modalScroll = document.getElementById('modalScroll');
-    const readingProgress = document.getElementById('readingProgress');
-
-    // Toast helper
-    const toast = document.getElementById('toast');
-    const toastText = document.getElementById('toastText');
-    let toastTimeout;
-    function showToast(message) {
-      toastText.textContent = message;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
       toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3000);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
     }
 
-    // Mobile Menu Toggle
-    const mobileMenu = document.getElementById('mobileMenu');
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    document.querySelectorAll('.mobile-link').forEach((link) => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // Quick Search Trigger in Navbar & "/" Shortcut
-    function jumpToSearch() {
-      document.getElementById('writing').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => searchInput.focus(), 350);
-    }
-    document.getElementById('navSearchTrigger').addEventListener('click', jumpToSearch);
-    document.addEventListener('keydown', (e) => {
-      const tag = document.activeElement.tagName;
-      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
-        e.preventDefault();
-        jumpToSearch();
-      }
-      if (e.key === 'Escape' && !articleModal.classList.contains('hidden')) {
-        closeArticleModal();
-      }
-    });
-
-    // Render Category Filter Pills
-    function renderCategoryFilters() {
-      categoryFilters.innerHTML = CATEGORIES.map((cat) => {
-        const isActive = cat === activeCategory;
-        const classes = isActive
-          ? 'bg-white text-obsidian border-white font-semibold'
-          : 'bg-white/[0.04] text-zinc-400 border-white/[0.08] hover:text-white hover:bg-white/[0.08]';
-        return `<button type="button" data-category="${cat}" class="px-3.5 py-1.5 rounded-full border text-xs font-mono transition-colors ${classes}">${cat}</button>`;
+    function renderFilters() {
+      const cats = ['All', 'Advertising', 'Strategy', 'Coast Life'];
+      const container = document.getElementById('storyFilters');
+      container.innerHTML = cats.map((cat) => {
+        const active = cat === activeCategory;
+        return `<button type="button" data-cat="${cat}" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+          active ? 'bg-driftwood text-linen border-driftwood' : 'bg-linen text-driftwood/75 border-driftwood/15 hover:border-ocean'
+        }">${cat}</button>`;
       }).join('');
 
-      categoryFilters.querySelectorAll('button').forEach((btn) => {
+      container.querySelectorAll('button').forEach((btn) => {
         btn.addEventListener('click', () => {
-          activeCategory = btn.dataset.category;
-          renderCategoryFilters();
-          renderArticles();
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderStories();
         });
       });
     }
 
-    // Category badge color helper
-    function getBadgeStyle(category) {
-      const map = {
-        Advertising: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/25',
-        Strategy: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25',
-        Creativity: 'bg-violet-500/15 text-violet-300 border-violet-500/25',
-        Life: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/25',
-      };
-      return map[category] || 'bg-white/10 text-zinc-300 border-white/15';
-    }
+    function renderStories() {
+      const list = activeCategory === 'All'
+        ? siteData.stories
+        : siteData.stories.filter((s) => s.category === activeCategory);
 
-    // Render Articles Grid
-    function renderArticles() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = BLOG_POSTS.filter((post) => {
-        const matchesCat = activeCategory === 'All' || post.category === activeCategory;
-        const matchesSearch =
-          !q ||
-          post.title.toLowerCase().includes(q) ||
-          post.excerpt.toLowerCase().includes(q) ||
-          post.category.toLowerCase().includes(q) ||
-          post.tags.some((t) => t.toLowerCase().includes(q));
-        return matchesCat && matchesSearch;
-      });
+      const grid = document.getElementById('storiesGrid');
+      grid.innerHTML = list.map((story) => `
+        <article data-id="${story.id}" class="story-card coastal-card rounded-2xl p-6 flex flex-col cursor-pointer">
+          <div class="flex items-center justify-between text-xs text-ocean font-medium mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-seafoam">${story.category}</span>
+            <span class="text-driftwood/55">${story.readTime}</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-driftwood mb-2">${story.title}</h3>
+          <p class="text-sm text-driftwood/70 leading-relaxed mb-5">${story.excerpt}</p>
+          <div class="mt-auto pt-4 border-t border-driftwood/10 flex items-center justify-between text-xs text-driftwood/60">
+            <span>${story.date}</span>
+            <span class="text-ocean font-medium">Read &rarr;</span>
+          </div>
+        </article>
+      `).join('');
 
-      if (filtered.length === 0) {
-        articlesGrid.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      articlesGrid.innerHTML = filtered
-        .map((post) => `
-          <article
-            data-id="${post.id}"
-            role="button"
-            tabindex="0"
-            class="article-card glass-card glass-card-hover rounded-2xl p-6 flex flex-col cursor-pointer group focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
-          >
-            <div class="flex items-center justify-between gap-2 mb-4 font-mono text-[11px]">
-              <span class="px-2.5 py-1 rounded-md border ${getBadgeStyle(post.category)}">
-                ${post.category}
-              </span>
-              <span class="text-zinc-500">${post.readTime}</span>
-            </div>
-
-            <h3 class="text-lg font-bold text-zinc-100 leading-snug mb-2.5 group-hover:text-indigo-300 transition-colors">
-              ${post.title}
-            </h3>
-
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              ${post.excerpt}
-            </p>
-
-            <div class="mt-auto pt-4 border-t border-white/[0.06] flex items-center justify-between font-mono text-xs text-zinc-500">
-              <time>${post.date}</time>
-              <span class="text-zinc-300 group-hover:text-emerald-300 group-hover:translate-x-1 transition-all inline-flex items-center gap-1">
-                Read &rarr;
-              </span>
-            </div>
-          </article>
-        `)
-        .join('');
-
-      articlesGrid.querySelectorAll('.article-card').forEach((card) => {
-        card.addEventListener('click', () => openArticleById(card.dataset.id));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openArticleById(card.dataset.id);
-          }
+      grid.querySelectorAll('.story-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const story = siteData.stories.find((s) => s.id === card.dataset.id);
+          if (!story) return;
+          document.getElementById('storyModalMeta').textContent = `${story.category} • ${story.date} • ${story.readTime}`;
+          document.getElementById('storyModalTitle').textContent = story.title;
+          document.getElementById('storyModalBody').innerHTML = story.body;
+          openModal('storyModal');
         });
       });
     }
 
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderArticles();
-    });
+    function renderPhotos() {
+      const grid = document.getElementById('photosGrid');
+      grid.innerHTML = siteData.photos.map((photo) => `
+        <figure data-id="${photo.id}" class="photo-card coastal-card rounded-2xl overflow-hidden cursor-pointer group">
+          <div class="overflow-hidden aspect-[4/3] bg-seafoam">
+            <img
+              src="${photo.url}"
+              alt="${photo.title}"
+              onerror="this.src='https://placehold.co/800x600/EDF4F3/243235?text=Photo'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <figcaption class="p-4 flex items-center justify-between">
+            <div>
+              <p class="font-serif text-xl font-semibold text-driftwood">${photo.title}</p>
+              <p class="text-xs text-driftwood/60">${photo.location || 'Coastal Frame'}</p>
+            </div>
+            <span class="text-xs text-ocean font-medium">View</span>
+          </figcaption>
+        </figure>
+      `).join('');
 
-    resetFiltersBtn.addEventListener('click', () => {
-      activeCategory = 'All';
-      searchQuery = '';
-      searchInput.value = '';
-      renderCategoryFilters();
-      renderArticles();
-    });
-
-    // Modal Controls
-    function openArticleById(id) {
-      const idx = BLOG_POSTS.findIndex((p) => p.id === id);
-      if (idx === -1) return;
-      activeArticleIndex = idx;
-      const post = BLOG_POSTS[idx];
-
-      document.getElementById('modalCategory').textContent = post.category;
-      document.getElementById('modalReadTime').textContent = post.readTime;
-      document.getElementById('modalDate').textContent = post.date;
-      document.getElementById('modalTitle').textContent = post.title;
-      document.getElementById('modalContent').innerHTML = post.content;
-      document.getElementById('modalTags').innerHTML = post.tags
-        .map((tag) => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.07] text-zinc-400">#${tag}</span>`)
-        .join('');
-
-      modalScroll.scrollTop = 0;
-      readingProgress.style.width = '0%';
-
-      articleModal.classList.remove('hidden');
-      articleModal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
-
-      requestAnimationFrame(() => {
-        articleModal.classList.remove('opacity-0');
-        modalPanel.classList.remove('translate-y-4');
+      grid.querySelectorAll('.photo-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const photo = siteData.photos.find((p) => p.id === card.dataset.id);
+          if (!photo) return;
+          document.getElementById('photoModalCaption').textContent = `${photo.title} — ${photo.location || ''}`;
+          const img = document.getElementById('photoModalImg');
+          img.src = photo.url;
+          img.alt = photo.title;
+          openModal('photoModal');
+        });
       });
     }
 
-    function closeArticleModal() {
-      articleModal.classList.add('opacity-0');
-      modalPanel.classList.add('translate-y-4');
-      setTimeout(() => {
-        articleModal.classList.add('hidden');
-        articleModal.classList.remove('flex');
-        document.body.classList.remove('overflow-hidden');
-      }, 200);
+    function renderVideos() {
+      const grid = document.getElementById('videosGrid');
+      grid.innerHTML = siteData.videos.map((vid) => `
+        <div data-id="${vid.id}" class="video-card coastal-card rounded-2xl overflow-hidden cursor-pointer group">
+          <div class="relative aspect-video bg-driftwood">
+            <img
+              src="${vid.poster || 'https://placehold.co/960x540/243235/FAF8F3?text=Video+Note'}"
+              alt="${vid.title}"
+              onerror="this.src='https://placehold.co/960x540/243235/FAF8F3?text=Video+Note'"
+              class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
+            />
+            <span class="absolute inset-0 flex items-center justify-center">
+              <span class="w-14 h-14 rounded-full bg-linen/95 text-driftwood flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                &#9654;
+              </span>
+            </span>
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <p class="font-serif text-xl font-semibold text-driftwood">${vid.title}</p>
+            <span class="text-xs text-driftwood/60">${vid.duration || 'Clip'}</span>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.video-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const vid = siteData.videos.find((v) => v.id === card.dataset.id);
+          if (!vid) return;
+          document.getElementById('videoModalTitle').textContent = vid.title;
+          const player = document.getElementById('videoModalPlayer');
+          player.src = vid.url;
+          player.poster = vid.poster || '';
+          openModal('videoModal');
+          player.play().catch(() => {});
+        });
+      });
     }
 
-    document.getElementById('closeModalBtn').addEventListener('click', closeArticleModal);
-    document.getElementById('modalCloseFooterBtn').addEventListener('click', closeArticleModal);
-    articleModal.addEventListener('click', (e) => {
-      if (e.target === articleModal) closeArticleModal();
+    function updateStats() {
+      document.getElementById('statStories').textContent = siteData.stories.length;
+      document.getElementById('statPhotos').textContent = siteData.photos.length;
+      document.getElementById('statVideos').textContent = siteData.videos.length;
+    }
+
+    function syncJsonPreview() {
+      document.getElementById('jsonPreview').value = JSON.stringify(siteData, null, 2);
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderStories();
+      renderPhotos();
+      renderVideos();
+      updateStats();
+      syncJsonPreview();
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      if (id === 'videoModal') {
+        const player = document.getElementById('videoModalPlayer');
+        player.pause();
+        player.removeAttribute('src');
+      }
+    }
+
+    document.getElementById('closeStoryModal').addEventListener('click', () => closeModal('storyModal'));
+    document.getElementById('closePhotoModal').addEventListener('click', () => closeModal('photoModal'));
+    document.getElementById('closeVideoModal').addEventListener('click', () => closeModal('videoModal'));
+    document.getElementById('closeAddPostModal').addEventListener('click', () => closeModal('addPostModal'));
+    document.getElementById('openAddPostBtn').addEventListener('click', () => openModal('addPostModal'));
+    document.getElementById('footerExportBtn').addEventListener('click', () => openModal('addPostModal'));
+
+    ['storyModal', 'photoModal', 'videoModal', 'addPostModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
     });
 
-    document.getElementById('modalNextBtn').addEventListener('click', () => {
-      const nextIdx = (activeArticleIndex + 1) % BLOG_POSTS.length;
-      openArticleById(BLOG_POSTS[nextIdx].id);
+    // Mobile nav
+    document.getElementById('mobileNavBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => document.getElementById('mobileNav').classList.add('hidden'));
     });
 
-    modalScroll.addEventListener('scroll', () => {
-      const maxScroll = modalScroll.scrollHeight - modalScroll.clientHeight;
-      const pct = maxScroll > 0 ? (modalScroll.scrollTop / maxScroll) * 100 : 100;
-      readingProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    // Add Post Tabs
+    document.querySelectorAll('.post-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeTab = tab.dataset.tab;
+        document.querySelectorAll('.post-tab').forEach((t) => {
+          t.classList.toggle('bg-linen', t === tab);
+          t.classList.toggle('text-driftwood', t === tab);
+          t.classList.toggle('shadow-sm', t === tab);
+          t.classList.toggle('text-driftwood/70', t !== tab);
+        });
+        document.getElementById('storyFields').classList.toggle('hidden', activeTab !== 'story');
+        document.getElementById('photoFields').classList.toggle('hidden', activeTab !== 'photo');
+        document.getElementById('videoFields').classList.toggle('hidden', activeTab !== 'video');
+      });
     });
 
-    // Form Validation
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+    // Add Post Submit
+    document.getElementById('addPostForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const emailInput = document.getElementById('newsletterEmail');
-      const errorEl = document.getElementById('newsletterError');
-      if (!emailPattern.test(emailInput.value.trim())) {
-        errorEl.textContent = 'Please enter a valid email address.';
-        errorEl.classList.remove('hidden');
-        return;
+      const title = document.getElementById('postTitle').value.trim();
+      if (!title) return;
+      const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+
+      if (activeTab === 'story') {
+        const rawBody = document.getElementById('storyBody').value.trim() || 'A quiet note from The Ad Life.';
+        const paragraphs = rawBody.split(/\n+/).map((p) => `<p>${p}</p>`).join('');
+        siteData.stories.unshift({
+          id: 'story-' + Date.now(),
+          title,
+          category: document.getElementById('storyCategory').value,
+          date: dateStr,
+          readTime: document.getElementById('storyReadTime').value.trim() || '4 min read',
+          excerpt: document.getElementById('storyExcerpt').value.trim() || rawBody.slice(0, 120) + '...',
+          body: paragraphs
+        });
+      } else if (activeTab === 'photo') {
+        const url = document.getElementById('photoUrl').value.trim();
+        if (!url) return showToast('Please enter a photo URL');
+        siteData.photos.unshift({
+          id: 'photo-' + Date.now(),
+          title,
+          location: document.getElementById('photoLocation').value.trim() || 'Coast',
+          url
+        });
+      } else if (activeTab === 'video') {
+        const url = document.getElementById('videoUrl').value.trim();
+        if (!url) return showToast('Please enter a video URL');
+        siteData.videos.unshift({
+          id: 'video-' + Date.now(),
+          title,
+          duration: 'Clip',
+          poster: document.getElementById('videoPoster').value.trim() || '',
+          url
+        });
       }
-      errorEl.classList.add('hidden');
+
+      saveData();
+      renderAll();
       e.target.reset();
-      showToast('Subscribed! Welcome to The Ad Life.');
+      showToast('Published to browser & updated JSON');
     });
 
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('contactName');
-      const email = document.getElementById('contactEmail');
-      const msg = document.getElementById('contactMessage');
-      const nameErr = document.getElementById('contactNameError');
-      const emailErr = document.getElementById('contactEmailError');
-      const msgErr = document.getElementById('contactMessageError');
-      let valid = true;
-
-      if (name.value.trim().length < 2) {
-        nameErr.textContent = 'Please enter your name.';
-        nameErr.classList.remove('hidden');
-        valid = false;
-      } else {
-        nameErr.classList.add('hidden');
-      }
-
-      if (!emailPattern.test(email.value.trim())) {
-        emailErr.textContent = 'Please enter a valid email.';
-        emailErr.classList.remove('hidden');
-        valid = false;
-      } else {
-        emailErr.classList.add('hidden');
-      }
-
-      if (msg.value.trim().length < 8) {
-        msgErr.textContent = 'Please write a short message.';
-        msgErr.classList.remove('hidden');
-        valid = false;
-      } else {
-        msgErr.classList.add('hidden');
-      }
-
-      if (!valid) return;
-      e.target.reset();
-      showToast('Message sent! Thanks for reaching out.');
+    document.getElementById('resetDefaultDataBtn').addEventListener('click', () => {
+      siteData = structuredClone(DEFAULT_DATA);
+      saveData();
+      renderAll();
+      showToast('Restored default posts');
     });
 
-    // Initialize
-    renderCategoryFilters();
-    renderArticles();
+    document.getElementById('copyJsonBtn').addEventListener('click', () => {
+      const textarea = document.getElementById('jsonPreview');
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('JSON copied to clipboard');
+      } catch (err) {
+        showToast('Select and copy JSON manually');
+      }
+    });
+
+    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'theadlife-posts.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded theadlife-posts.json');
+    });
+
+    renderAll();
   </script>
 </body>
 </html>

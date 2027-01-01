@@ -130,7 +130,7 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}
     <h1>The AD Life</h1>
     <p>Editorial Slate Motion Graphics Admin Dashboard</p>
     <form id="emailLoginForm">
-      <div class="field"><label>Admin Email</label><input type="email" id="loginEmail" value="ad.oct.2003@gmail.com" required></div>
+      <div class="field"><label>Admin Email</label><input type="email" id="loginEmail" placeholder="Enter admin email" required></div>
       <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter password" required></div>
       <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px">Sign In with Email</button>
     </form>
@@ -368,7 +368,7 @@ $('googleLoginBtn').addEventListener('click', async () => {
   try { await persistenceReady; await signInWithPopup(auth, googleProvider); }
   catch (err) { $('authError').textContent = err.message; }
 });
-function showLogin() { $('appView').classList.add('hidden'); $('appView').style.display = 'none'; $('authView').classList.remove('hidden'); $('authView').style.display = 'flex'; $('userEmailLabel').textContent = ''; } function showDashboard(user) { $('authView').classList.add('hidden'); $('authView').style.display = 'none'; $('appView').classList.remove('hidden'); $('appView').style.display = 'block'; $('userEmailLabel').textContent = user.email; } $('logoutBtn').addEventListener('click', async () => { try { await signOut(auth); } catch (err) { console.error('Logout error:', err); } finally { $('authError').textContent = ''; $('loginPassword').value = ''; showLogin(); } });
+function showLogin() { $('appView').classList.add('hidden'); $('appView').style.display = 'none'; $('authView').classList.remove('hidden'); $('authView').style.display = 'flex'; $('userEmailLabel').textContent = ''; } function showDashboard(user) { $('authView').classList.add('hidden'); $('authView').style.display = 'none'; $('appView').classList.remove('hidden'); $('appView').style.display = 'block'; $('userEmailLabel').textContent = 'Super Admin'; } $('logoutBtn').addEventListener('click', async () => { try { await signOut(auth); } catch (err) { console.error('Logout error:', err); } finally { $('authError').textContent = ''; $('loginPassword').value = ''; showLogin(); } });
 
 onAuthStateChanged(auth, async user => {
   if (!user) {
@@ -377,11 +377,11 @@ onAuthStateChanged(auth, async user => {
     return;
   }
   if (!(user && user.email?.toLowerCase() === ADMIN_EMAIL && user.emailVerified)) { showLogin();
-    $('authError').textContent = `Access denied for ${user.email}. Admin only (${ADMIN_EMAIL}).`;
+    $('authError').textContent = `Access denied for ${user.email}. Admin only.`;
     await signOut(auth);
     return;
   }
-  $('userEmailLabel').textContent = user.email;
+  $('userEmailLabel').textContent = 'Super Admin';
   $('authView').classList.add('hidden'); $('authView').style.display = 'none';
   $('appView').classList.remove('hidden'); $('appView').style.display = 'block';
   await refreshAll();

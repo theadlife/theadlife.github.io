@@ -1,518 +1,504 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AD | Super Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The AD Life — Motion Graphics Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--slate-bg:rgba(248,250,252,.78);--slate-card:rgba(255,255,255,.72);--slate-border:rgba(148,163,184,.32);--ink:#0f172a;--muted:#475569;--accent:#2563eb;--accent-2:#0ea5e9;--danger:#dc2626;--radius:18px;--shadow:0 12px 32px rgba(15,23,42,.12);--sky-p:0}
+body.night{--slate-bg:rgba(15,23,42,.72);--slate-card:rgba(30,41,59,.68);--slate-border:rgba(148,163,184,.22);--ink:#f1f5f9;--muted:#cbd5e1;--shadow:0 14px 36px rgba(2,6,23,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
+body{background:#38bdf8;transition:color .4s ease}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}
 
-*{box-sizing:border-box}
-:root{
- --green:#285b63;
- --pista:#d5e8e4;
- --beige:#f2e8d5;
- --cream:#fffaf3;
- --dark:#193b45;
- --gold:#c49a5a;
- --blue:#6c9da5;
- --ocean:#285b63;
- --sand:#e8d8bd;
-}
-body{
- margin:0;
- background:linear-gradient(135deg,#e8f1ed 0%,#f2e8d5 50%,#d5e8e4 100%);
- color:var(--dark);
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-header{
- padding:20px 28px;
- background:linear-gradient(120deg,#193b45,#367782);
- color:white;
- border-bottom:3px solid #c49a5a;
-}
+/* Scroll-driven Sky Stage */
+.sky-stage{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#0284c7 0%,#38bdf8 48%,#bae6fd 100%);transition:background .25s linear}
+.celestial{position:absolute;width:110px;height:110px;border-radius:50%;transform:translate(-50%,-50%);will-change:left,top,opacity,box-shadow}
+#sun{background:radial-gradient(circle at 35% 35%,#fff7ed,#fde047 55%,#f59e0b 100%);box-shadow:0 0 60px rgba(253,224,71,.75),0 0 120px rgba(245,158,11,.45)}
+#moon{background:radial-gradient(circle at 30% 30%,#f8fafc,#cbd5e1 65%,#94a3b8 100%);box-shadow:0 0 42px rgba(226,232,240,.6),0 0 90px rgba(148,163,184,.35);opacity:0}
+#stars{position:absolute;inset:0;opacity:0;transition:opacity .25s linear}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3.2s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.25)}}
 
-header h2{
- margin:0;
- color:#fff4d5;
-}
+/* Drifting Clouds */
+.cloud{position:absolute;background:rgba(255,255,255,.76);border-radius:999px;filter:blur(1px);animation:drift linear infinite;will-change:transform}
+.cloud::before,.cloud::after{content:'';position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:46%;height:140%;top:-55%;left:18%}
+.cloud::after{width:38%;height:120%;top:-40%;right:16%}
+.c1{width:190px;height:52px;top:14%;left:-220px;animation-duration:48s}
+.c2{width:240px;height:62px;top:24%;left:-260px;animation-duration:66s;animation-delay:-18s;opacity:.68}
+.c3{width:150px;height:40px;top:36%;left:-180px;animation-duration:54s;animation-delay:-32s;opacity:.55}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 420px))}}
 
-header small{
- color:#e5edda;
-}
+/* Horizon Waves */
+.waves{position:fixed;left:0;right:0;bottom:0;height:190px;z-index:-1;pointer-events:none;overflow:hidden}
+.wave{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:waveMove linear infinite}
+.wave.w1{animation-duration:22s;opacity:.45}
+.wave.w2{animation-duration:15s;animation-direction:reverse;opacity:.65}
+.wave.w3{animation-duration:28s;opacity:.85}
+@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-.card{
- background:rgba(255,250,243,.95);
- border:1px solid #c5d9d5;
- border-radius:18px;
- padding:22px;
- margin-bottom:20px;
- box-shadow:0 8px 24px rgba(40,91,99,.10);
-}
-h2,h3{color:var(--green)}
-input,textarea{
- width:100%;
- padding:14px;
- margin:9px 0;
- background:white;
- color:var(--dark);
- border:1px solid #d8d0b9;
- border-radius:10px;
- font:inherit;
-}
-input:focus,textarea:focus{
- outline:2px solid var(--pista);
- border-color:var(--green);
-}
-input[type=file]{
- background:#f3f5e9;
- border:1px dashed var(--green);
-}
-button{
- padding:12px 20px;
- border:0;
- border-radius:10px;
- background:var(--green);
- color:white;
- font-weight:bold;
- cursor:pointer;
- margin:5px 3px;
-}
-button:hover{background:#4b7134}
-.google{background:white;color:#333;border:1px solid #ddd}
-.logout{background:#a54c43;color:white}
-.content-item{
- padding:16px;
- background:#f0f3e5;
- border:1px solid var(--border);
- border-radius:12px;
- margin:12px 0;
- overflow-wrap:anywhere;
-}
-.content-item button{background:#a54c43}
-#dashboard{display:none}
- #login{display:none}
-#login{max-width:480px;margin:45px auto}
-#message,#status,#photoStatus{
- color:var(--green);
- margin:12px 0;
- overflow-wrap:anywhere;
-}
-#photoGallery{
- display:flex;
- flex-wrap:wrap;
- gap:12px;
- margin-top:18px;
-}
-#photoGallery img{
- width:150px!important;
- height:130px;
- object-fit:cover;
- border-radius:12px;
- border:2px solid var(--border);
-}
+/* Floating Motion UI */
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.float-soft{animation:floatY 6s ease-in-out infinite}
+.float-delay{animation:floatY 7s ease-in-out infinite -2s}
 
-.admin-layout{
- display:flex;
- gap:22px;
- align-items:flex-start;
-}
-.sidebar{
- width:230px;
- min-width:230px;
- min-height:600px;
- padding:24px 16px;
- background:#355b24;
- border-radius:16px;
- position:sticky;
- top:15px;
-}
-.sidebar h2{
- color:#fff4d5;
- margin:0 0 5px;
-}
-.sidebar p{
- color:#dce8c4;
- font-size:11px;
- letter-spacing:2px;
- margin-bottom:30px;
-}
-.sidebar a{
- display:block;
- padding:13px;
- margin:8px 0;
- color:#fff;
- text-decoration:none;
- border-radius:9px;
-}
-.sidebar a:hover{
- background:#52763b;
-}
-.dashboard-main{
- flex:1;
- min-width:0;
-}
-@media(max-width:700px){
- .admin-layout{
-  display:block;
- }
- .sidebar{
-  width:100%;
-  min-width:0;
-  min-height:auto;
-  position:static;
-  margin-bottom:18px;
- }
- .sidebar a{
-  display:inline-block;
-  margin:4px 2px;
-  padding:10px;
-  font-size:13px;
- }
-}
+/* Frosted Editorial Slate Layout */
+.glass{background:var(--slate-card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--slate-border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.shell{max-width:1280px;margin:0 auto;padding:24px 20px 160px}
+.topbar{position:sticky;top:14px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;margin-bottom:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{font-size:1.75rem;line-height:1;letter-spacing:.01em}
+.badge{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:rgba(37,99,235,.14);color:var(--accent);border:1px solid rgba(37,99,235,.28)}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
- @media(max-width:600px){
- main{padding:12px}
- .card{padding:16px}
- header{padding:18px}
-}
+.btn{border:1px solid var(--slate-border);background:var(--slate-bg);color:var(--ink);padding:9px 15px;border-radius:11px;font:600 .86rem Inter,sans-serif;cursor:pointer;transition:transform .16s ease,background .16s ease,filter .16s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.btn-primary{background:linear-gradient(135deg,#2563eb,#0ea5e9);border-color:transparent;color:#fff}
+.btn-danger{color:var(--danger);border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.08)}
+.btn-sm{padding:6px 10px;font-size:.78rem}
 
+/* Auth Gate */
+.auth-wrap{min-height:86vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{width:100%;max-width:420px;padding:34px 28px;text-align:center}
+.auth-card h1{font-size:2.3rem;margin-bottom:6px}
+.auth-card p{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.field{display:flex;flex-direction:column;gap:6px;text-align:left;margin-bottom:13px}
+.field label{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.field input,.field textarea,.field select{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--slate-border);background:rgba(255,255,255,.85);color:#0f172a;font:500 .9rem Inter,sans-serif}
+.field textarea{min-height:110px;resize:vertical}
+.auth-err{color:#dc2626;font-size:.82rem;margin-top:10px;min-height:18px}
+
+/* Dashboard Grid */
+.layout{display:grid;grid-template-columns:235px 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.nav{position:sticky;top:96px;padding:12px;display:flex;flex-direction:column;gap:6px}
+@media(max-width:900px){.nav{position:static;flex-direction:row;overflow-x:auto}}
+.nav-btn{border:0;background:transparent;color:var(--ink);text-align:left;padding:11px 14px;border-radius:12px;font:600 .88rem Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.nav-btn:hover{background:rgba(37,99,235,.1)}
+.nav-btn.active{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff}
+.pill{font-size:.72rem;padding:2px 8px;border-radius:999px;background:rgba(15,23,42,.1);color:inherit}
+.nav-btn.active .pill{background:rgba(255,255,255,.24)}
+
+.panel{display:none;flex-direction:column;gap:20px}
+.panel.active{display:flex}
+.card{padding:22px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card-head h2{font-size:1.9rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat{padding:18px}
+.stat .label{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.stat .val{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;line-height:1.1;margin-top:6px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid-2{grid-template-columns:1fr}}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.media-item{overflow:hidden;display:flex;flex-direction:column}
+.media-item img,.media-item video{width:100%;height:150px;object-fit:cover;background:#0f172a;display:block}
+.media-body{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.84rem}
+.story-list{display:flex;flex-direction:column;gap:12px}
+.story-row{padding:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.hint{font-size:.8rem;color:var(--muted)}
+.toast{position:fixed;right:20px;bottom:20px;z-index:50;padding:12px 18px;border-radius:12px;background:#0f172a;color:#f8fafc;font:600 .85rem Inter,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .25s ease}
+.toast.show{opacity:1;transform:translateY(0)}
+.hidden{display:none!important}
+.spacer-note{text-align:center;padding:34px 16px;color:var(--muted);font-size:.86rem}
 </style>
 </head>
 <body>
 
-<header>
-<h2>AD | SUPER ADMIN</h2>
-<small>Private Website Management</small>
-</header>
-
-<main>
-<section id="login" class="card">
-<h2>Admin Login</h2>
-<input id="email" type="email" placeholder="Admin email">
-<input id="password" type="password" placeholder="Password">
-<button id="emailLogin">Login with Email</button>
-<button id="googleLogin" class="google">Continue with Google</button>
-<div id="message"></div>
-</section>
-
-
-<section id="dashboard">
-<div class="admin-layout">
-
-<aside class="sidebar">
-<h2>AD. Life</h2>
-<p>SUPER ADMIN</p>
-<a href="#overview">Dashboard</a>
-<a href="#photos">Photo Gallery</a>
-<a href="#videos">Video Studio</a>
-<a href="#story">Life Story</a>
-<a href="#content">Website Content</a>
-</aside>
-
-<div class="dashboard-main">
-
-<div class="card" id="overview">
-<h2>Welcome, Super Admin</h2>
-<p>Your AD. Life dashboard is ready.</p>
-<button id="logout" class="logout">Logout</button>
+<div class="sky-stage" id="skyStage">
+  <div id="stars"></div>
+  <div class="celestial" id="sun"></div>
+  <div class="celestial" id="moon"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
 </div>
 
-<div class="card" id="photos">
-<h3>AD. Life Photo Gallery</h3>
-<input type="file" id="photoFile" accept="image/*">
-<button id="uploadPhoto">Upload Photo</button>
-<div id="photoStatus"></div>
-<div id="photoGallery"></div>
+<div class="waves" aria-hidden="true">
+  <svg class="wave w1" viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="rgba(14,165,233,0.45)" d="M0,120 C240,60 480,180 720,115 C960,50 1200,170 1440,115 L1440,200 L0,200 Z"/></svg>
+  <svg class="wave w2" viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="rgba(2,132,199,0.52)" d="M0,145 C280,95 520,190 780,135 C1040,80 1240,175 1440,135 L1440,200 L0,200 Z"/></svg>
+  <svg class="wave w3" viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="rgba(15,23,42,0.58)" d="M0,165 C220,125 480,195 720,155 C960,115 1220,190 1440,155 L1440,200 L0,200 Z"/></svg>
 </div>
 
-<div class="card" id="videos">
-<h3>Video Studio</h3>
-<p>YouTube Shorts and video management will be added here.</p>
+<!-- Auth View -->
+<div class="auth-wrap" id="authView">
+  <div class="glass auth-card float-soft">
+    <h1>The AD Life</h1>
+    <p>Editorial Slate Motion Graphics Admin Dashboard</p>
+    <form id="emailLoginForm">
+      <div class="field"><label>Admin Email</label><input type="email" id="loginEmail" value="ad.oct.2003@gmail.com" required></div>
+      <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter password" required></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px">Sign In with Email</button>
+    </form>
+    <button id="googleLoginBtn" class="btn" style="width:100%;margin-top:10px">Continue with Google</button>
+    <div class="auth-err" id="authError"></div>
+  </div>
 </div>
 
-<div class="card" id="story">
-<h3>My Life Story</h3>
-<p>Your personal story editor will be added here.</p>
+<!-- Dashboard View -->
+<div class="shell hidden" id="appView">
+  <header class="glass topbar">
+    <div class="brand">
+      <h1>The AD Life</h1>
+      <span class="badge" id="skyBadge">☀ Day Sky</span>
+    </div>
+    <div class="top-actions">
+      <span class="hint" id="userEmailLabel"></span>
+      <button class="btn btn-danger btn-sm" id="logoutBtn">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="glass nav">
+      <button class="nav-btn active" data-tab="overview">Overview</button>
+      <button class="nav-btn" data-tab="photos">Photos <span class="pill" id="cntPhotos">0</span></button>
+      <button class="nav-btn" data-tab="videos">Videos <span class="pill" id="cntVideos">0</span></button>
+      <button class="nav-btn" data-tab="stories">Stories <span class="pill" id="cntStories">0</span></button>
+      <button class="nav-btn" data-tab="content">Site Content</button>
+      <button class="nav-btn" data-tab="theme">Theme Settings</button>
+    </nav>
+
+    <main>
+      <!-- Overview -->
+      <section class="panel active" id="panel-overview">
+        <div class="stats">
+          <div class="glass stat float-soft"><div class="label">Photos</div><div class="val" id="statPhotos">0</div></div>
+          <div class="glass stat float-delay"><div class="label">Videos</div><div class="val" id="statVideos">0</div></div>
+          <div class="glass stat float-soft"><div class="label">Stories</div><div class="val" id="statStories">0</div></div>
+          <div class="glass stat float-delay"><div class="label">Scroll Sky</div><div class="val" id="statSky">0%</div></div>
+        </div>
+        <div class="glass card">
+          <div class="card-head"><h2>Scroll-Reactive Motion Stage</h2><span class="badge">Sun → Sunset → Moon</span></div>
+          <p class="hint">Scroll down through the dashboard to smoothly transition the sky from daylight sun, through golden sunset, into a twinkling starry night with drifting clouds and horizon waves. All media uploads use Cloudinary preset <strong>adlife_upload</strong> (cloud <strong>thead</strong>) and sync in real time with Firebase Firestore.</p>
+        </div>
+      </section>
+
+      <!-- Photos -->
+      <section class="panel" id="panel-photos">
+        <div class="glass card">
+          <div class="card-head"><h2>Upload Photo</h2><span class="hint">Collection: sitePhotos</span></div>
+          <div class="grid-2">
+            <div class="field"><label>Title / Caption</label><input id="photoTitle" placeholder="Sunset over the bay"></div>
+            <div class="field"><label>Image File (Cloudinary)</label><input type="file" id="photoFile" accept="image/*"></div>
+          </div>
+          <button class="btn btn-primary" id="uploadPhotoBtn">Upload & Save Photo</button>
+        </div>
+        <div class="media-grid" id="photoGrid"></div>
+      </section>
+
+      <!-- Videos -->
+      <section class="panel" id="panel-videos">
+        <div class="glass card">
+          <div class="card-head"><h2>Upload Video</h2><span class="hint">Collection: siteVideos</span></div>
+          <div class="grid-2">
+            <div class="field"><label>Title</label><input id="videoTitle" placeholder="Ocean motion reel"></div>
+            <div class="field"><label>Video File (Cloudinary)</label><input type="file" id="videoFile" accept="video/*"></div>
+          </div>
+          <button class="btn btn-primary" id="uploadVideoBtn">Upload & Save Video</button>
+        </div>
+        <div class="media-grid" id="videoGrid"></div>
+      </section>
+
+      <!-- Stories -->
+      <section class="panel" id="panel-stories">
+        <div class="glass card">
+          <div class="card-head"><h2>Publish Story</h2><span class="hint">Collection: siteStories</span></div>
+          <div class="grid-2">
+            <div class="field"><label>Title</label><input id="storyTitle" placeholder="Morning light journal"></div>
+            <div class="field"><label>Cover Image URL (optional)</label><input id="storyCover" placeholder="https://res.cloudinary.com/..."></div>
+          </div>
+          <div class="field"><label>Excerpt</label><input id="storyExcerpt" placeholder="Short editorial summary"></div>
+          <div class="field"><label>Story Body</label><textarea id="storyBody" placeholder="Write your story..."></textarea></div>
+          <button class="btn btn-primary" id="saveStoryBtn">Save Story</button>
+        </div>
+        <div class="story-list" id="storyList"></div>
+      </section>
+
+      <!-- Site Content -->
+      <section class="panel" id="panel-content">
+        <div class="glass card">
+          <div class="card-head"><h2>Site Content</h2><span class="hint">Collection: siteContent / home</span></div>
+          <div class="field"><label>Hero Headline</label><input id="contentHeadline"></div>
+          <div class="field"><label>Hero Subheadline</label><input id="contentSubheadline"></div>
+          <div class="field"><label>About Text</label><textarea id="contentAbout"></textarea></div>
+          <button class="btn btn-primary" id="saveContentBtn">Save Content</button>
+        </div>
+      </section>
+
+      <!-- Theme Settings -->
+      <section class="panel" id="panel-theme">
+        <div class="glass card">
+          <div class="card-head"><h2>Theme Settings</h2><span class="hint">Document: siteSettings/theme</span></div>
+          <div class="grid-2">
+            <div class="field"><label>Primary Color</label><input type="color" id="themePrimary" value="#2563eb"></div>
+            <div class="field"><label>Accent Color</label><input type="color" id="themeAccent" value="#0ea5e9"></div>
+          </div>
+          <div class="field"><label>Default Sky Mode</label>
+            <select id="themeSkyMode">
+              <option value="scroll">Scroll-Driven (Sun → Sunset → Moon)</option>
+              <option value="day">Locked Day</option>
+              <option value="sunset">Locked Sunset</option>
+              <option value="night">Locked Night</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="saveThemeBtn">Save Theme</button>
+        </div>
+      </section>
+
+      <div class="spacer-note">Scroll down to preview the full Sun → Sunset → Moon motion sky transition.</div>
+    </main>
+  </div>
 </div>
 
-<div class="card" id="content">
-<h3>Website Content Management</h3>
-<input id="contentTitle" placeholder="Content title">
-<textarea id="contentBody" rows="4" placeholder="Write website content"></textarea>
-<button id="addContent">Save Content</button>
-<div id="status"></div>
-</div>
-
-<div class="card">
-<h3>Saved Website Content</h3>
-<div id="contentList">Loading...</div>
-</div>
-
-</div>
-</div>
-</section>
-
-</main>
+<div class="toast" id="toast"></div>
 
 <script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
-import {
- getAuth,
- signInWithEmailAndPassword,
- GoogleAuthProvider,
- signInWithPopup,
-  onAuthStateChanged,
- signOut,
- browserLocalPersistence,
- setPersistence
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-import {
- getFirestore,
- collection,
- addDoc,
- getDocs,
- deleteDoc,
- doc,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyBOUFphtrJLVdcjmdOdTNQpVwQYqjGpwEM",
- authDomain: "ad-website-9aaf5.firebaseapp.com",
- projectId: "ad-website-9aaf5",
- storageBucket: "ad-website-9aaf5.firebasestorage.app",
- messagingSenderId: "1152229457",
- appId: "1:1152229457:web:3716c2574a8f0b67241870",
- measurementId: "G-4E8HRGE90X"
+  apiKey: "AIzaSyBOUFphtrJLVdcjmdOdTNQpVwQYqjGpwEM",
+  authDomain: "ad-website-9aaf5.firebaseapp.com",
+  projectId: "ad-website-9aaf5",
+  storageBucket: "ad-website-9aaf5.firebasestorage.app",
+  messagingSenderId: "1152229457",
+  appId: "1:1152229457:web:3716c2574a8f0b67241870",
+  measurementId: "G-4E8HRGE9OX"
 };
+const ADMIN_EMAIL = "ad.oct.2003@gmail.com";
+const CLOUD_NAME = "thead";
+const UPLOAD_PRESET = "adlife_upload";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
-await setPersistence(auth, browserLocalPersistence);
-
 const db = getFirestore(app);
-const adminEmail = "ad.oct.2003@gmail.com";
+const googleProvider = new GoogleAuthProvider();
 
-// AD. Life Photo Upload
-const cloudName = "thead";
-const uploadPreset = "adlife_upload";
+const $ = id => document.getElementById(id);
+const toast = msg => { const el = $('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2800); };
 
-const photoFile = document.getElementById("photoFile");
-const uploadPhoto = document.getElementById("uploadPhoto");
-const photoStatus = document.getElementById("photoStatus");
-const photoGallery = document.getElementById("photoGallery");
-
-uploadPhoto.onclick = async () => {
-  const file = photoFile.files[0];
-
-  if (!file) {
-    photoStatus.textContent = "Please choose a photo first.";
-    return;
-  }
-
-  if (!file.type.startsWith("image/")) {
-    photoStatus.textContent = "Please choose an image.";
-    return;
-  }
-
-  if (file.size > 20 * 1024 * 1024) {
-    photoStatus.textContent = "Image must be smaller than 20 MB.";
-    return;
-  }
-
-  uploadPhoto.disabled = true;
-  photoStatus.textContent = "Uploading photo...";
-
-  try {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", uploadPreset);
-
-    const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
-      {
-        method: "POST",
-        body: formData
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error?.message || "Upload failed");
-    }
-
-    await addDoc(collection(db, "sitePhotos"), {
-      url: result.secure_url,
-      publicId: result.public_id,
-      name: file.name,
-      createdAt: serverTimestamp()
-    });
-
-    photoStatus.textContent = "Photo uploaded successfully!";
-    photoFile.value = "";
-
-    const img = document.createElement("img");
-    img.src = result.secure_url;
-    img.alt = file.name;
-    img.style.width = "140px";
-    img.style.margin = "8px";
-
-    photoGallery.append(img);
-
-  } catch (error) {
-    photoStatus.textContent = "Upload failed: " + error.message;
-  } finally {
-    uploadPhoto.disabled = false;
-  }
-};async function loadAdminPhotos() {
-  try {
-    const snapshot = await getDocs(collection(db, "sitePhotos"));
-
-    photoGallery.replaceChildren();
-
-    snapshot.forEach(item => {
-      const photo = item.data();
-
-      if (!photo.url) return;
-
-      const img = document.createElement("img");
-      img.src = photo.url;
-      img.alt = photo.name || "AD. Life Photo";
-      img.loading = "lazy";
-
-      photoGallery.appendChild(img);
-    });
-
-  } catch (error) {
-    photoStatus.textContent = "Unable to load photos: " + error.message;
-  }
+/* Build twinkling stars */
+const starsWrap = $('stars');
+for (let i = 0; i < 95; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 1;
+  s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*62}%;animation-delay:${Math.random()*3.5}s`;
+  starsWrap.appendChild(s);
 }
 
-const login = document.getElementById("login");
-const dashboard = document.getElementById("dashboard");
-const message = document.getElementById("message");
-const status = document.getElementById("status");
-const contentList = document.getElementById("contentList");
+/* Scroll-reactive Sun -> Sunset -> Moon sky engine */
+const lerp = (a,b,t) => a + (b-a)*t;
+const mixRGB = (c1,c2,t) => `rgb(${Math.round(lerp(c1[0],c2[0],t))},${Math.round(lerp(c1[1],c2[1],t))},${Math.round(lerp(c1[2],c2[2],t))})`;
+let forcedMode = 'scroll';
 
-document.getElementById("emailLogin").onclick = async () => {
- try {
-  await signInWithEmailAndPassword(
-   auth,
-   document.getElementById("email").value.trim(),
-   document.getElementById("password").value
-  );
-  message.textContent = "Checking account...";
- } catch(e) {
-  message.textContent = e.message;
- }
-};
+function updateSky() {
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  let p = forcedMode === 'day' ? 0 : forcedMode === 'sunset' ? 0.5 : forcedMode === 'night' ? 1 : Math.min(1, Math.max(0, window.scrollY / max));
+  const stage = $('skyStage');
+  let topC, midC, botC;
+  if (p < 0.5) {
+    const t = p / 0.5;
+    topC = mixRGB([2,132,199],[124,45,18],t);
+    midC = mixRGB([56,189,248],[249,115,22],t);
+    botC = mixRGB([186,230,253],[253,186,116],t);
+  } else {
+    const t = (p - 0.5) / 0.5;
+    topC = mixRGB([124,45,18],[2,6,23],t);
+    midC = mixRGB([249,115,22],[15,23,42],t);
+    botC = mixRGB([253,186,116],[30,41,59],t);
+  }
+  stage.style.background = `linear-gradient(180deg,${topC} 0%,${midC} 52%,${botC} 100%)`;
 
-document.getElementById("googleLogin").onclick = async () => {
- try {
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"select_account"});
-  await signInWithPopup(auth,provider);
- } catch(e) {
-  message.textContent = e.code + ": " + e.message;
- }
-};
+  const sun = $('sun'), moon = $('moon');
+  const sunT = Math.min(1, p / 0.65);
+  sun.style.left = `${lerp(18, 72, sunT)}%`;
+  sun.style.top = `${lerp(18, 92, sunT)}%`;
+  sun.style.opacity = String(Math.max(0, 1 - p * 1.65));
 
-onAuthStateChanged(auth, async user => {
- if (!user) {
-  login.style.display = "block";
-  dashboard.style.display = "none";
-  return;
- }
+  const moonT = Math.max(0, (p - 0.35) / 0.65);
+  moon.style.left = `${lerp(24, 78, moonT)}%`;
+  moon.style.top = `${lerp(88, 20, moonT)}%`;
+  moon.style.opacity = String(Math.min(1, Math.max(0, (p - 0.38) * 1.8)));
 
- if (
-  user.email?.toLowerCase() !== adminEmail ||
-  !user.emailVerified
- ) {
-  message.textContent = "Access denied. Use the verified Super Admin account.";
-  await signOut(auth);
-  return;
- }
+  starsWrap.style.opacity = String(Math.min(1, Math.max(0, (p - 0.35) * 1.65)));
+  document.body.classList.toggle('night', p > 0.62);
+  $('statSky').textContent = `${Math.round(p * 100)}%`;
+  $('skyBadge').textContent = p < 0.34 ? '☀ Day Sky' : p < 0.68 ? '🌅 Sunset Sky' : '🌙 Night Sky';
+}
+window.addEventListener('scroll', updateSky, { passive: true });
+window.addEventListener('resize', updateSky);
+updateSky();
 
- login.style.display = "none";
- dashboard.style.display = "block";
- await loadContent();
+/* Navigation tabs */
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('panel-' + btn.dataset.tab).classList.add('active');
+  });
 });
 
-document.getElementById("logout").onclick = () => signOut(auth);
-
-document.getElementById("addContent").onclick = async () => {
- const title = document.getElementById("contentTitle").value.trim();
- const body = document.getElementById("contentBody").value.trim();
-
- if (!title || !body) {
-  status.textContent = "Enter both title and content.";
-  return;
- }
-
- try {
-  await addDoc(collection(db,"siteContent"), {
-   title,
-   body,
-   createdAt: serverTimestamp()
-  });
-  document.getElementById("contentTitle").value = "";
-  document.getElementById("contentBody").value = "";
-  status.textContent = "Content saved successfully!";
-  await loadContent();
- } catch(e) {
-  status.textContent = e.message;
- }
-};
-
-async function loadContent() {
- contentList.textContent = "Loading...";
-
- try {
-  const snapshot = await getDocs(collection(db,"siteContent"));
-  contentList.replaceChildren();
-
-  if (snapshot.empty) {
-   contentList.textContent = "No content saved yet.";
-   return;
-  }
-
-  snapshot.forEach(item => {
-   const data = item.data();
-   const box = document.createElement("div");
-   box.className = "content-item";
-
-   const heading = document.createElement("h3");
-   heading.textContent = data.title || "";
-   const paragraph = document.createElement("p");
-   paragraph.textContent = data.body || "";
-
-   const remove = document.createElement("button");
-   remove.textContent = "Delete";
-   remove.onclick = async () => {
-    if (!confirm("Delete this content?")) return;
-    try {
-     await deleteDoc(doc(db,"siteContent",item.id));
-     await loadContent();
-     status.textContent = "Content deleted.";
-    } catch(e) {
-     status.textContent = e.message;
-    }
-   };
-
-   box.append(heading,paragraph,remove);
-   contentList.append(box);
-  });
- } catch(e) {
-  contentList.textContent = e.message;
- }
+/* Cloudinary Upload helper */
+async function uploadToCloudinary(file) {
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('upload_preset', UPLOAD_PRESET);
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, { method: 'POST', body: fd });
+  if (!res.ok) throw new Error('Cloudinary upload failed');
+  return res.json();
 }
+
+/* Auth Handlers */
+$('emailLoginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('authError').textContent = '';
+  try {
+    await signInWithEmailAndPassword(auth, $('loginEmail').value.trim(), $('loginPassword').value);
+  } catch (err) { $('authError').textContent = err.message; }
+});
+$('googleLoginBtn').addEventListener('click', async () => {
+  $('authError').textContent = '';
+  try { await signInWithPopup(auth, googleProvider); }
+  catch (err) { $('authError').textContent = err.message; }
+});
+$('logoutBtn').addEventListener('click', () => signOut(auth));
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    $('authView').classList.remove('hidden');
+    $('appView').classList.add('hidden');
+    return;
+  }
+  if ((user.email || '').toLowerCase() !== ADMIN_EMAIL) {
+    $('authError').textContent = `Access denied for ${user.email}. Admin only (${ADMIN_EMAIL}).`;
+    await signOut(auth);
+    return;
+  }
+  $('userEmailLabel').textContent = user.email;
+  $('authView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  await refreshAll();
+  updateSky();
+});
+
+/* Firestore Data Loaders */
+async function refreshPhotos() {
+  const snap = await getDocs(collection(db, 'sitePhotos'));
+  $('cntPhotos').textContent = $('statPhotos').textContent = snap.size;
+  $('photoGrid').innerHTML = '';
+  snap.forEach(d => {
+    const v = d.data();
+    const card = document.createElement('div');
+    card.className = 'glass media-item';
+    card.innerHTML = `<img src="${v.url || ''}" alt="${v.title || ''}" loading="lazy"><div class="media-body"><strong>${v.title || 'Untitled'}</strong><button class="btn btn-danger btn-sm">Delete</button></div>`;
+    card.querySelector('button').onclick = async () => { await deleteDoc(doc(db, 'sitePhotos', d.id)); toast('Photo deleted'); refreshPhotos(); };
+    $('photoGrid').appendChild(card);
+  });
+}
+
+async function refreshVideos() {
+  const snap = await getDocs(collection(db, 'siteVideos'));
+  $('cntVideos').textContent = $('statVideos').textContent = snap.size;
+  $('videoGrid').innerHTML = '';
+  snap.forEach(d => {
+    const v = d.data();
+    const card = document.createElement('div');
+    card.className = 'glass media-item';
+    card.innerHTML = `<video src="${v.url || ''}" controls preload="metadata"></video><div class="media-body"><strong>${v.title || 'Untitled'}</strong><button class="btn btn-danger btn-sm">Delete</button></div>`;
+    card.querySelector('button').onclick = async () => { await deleteDoc(doc(db, 'siteVideos', d.id)); toast('Video deleted'); refreshVideos(); };
+    $('videoGrid').appendChild(card);
+  });
+}
+
+async function refreshStories() {
+  const snap = await getDocs(collection(db, 'siteStories'));
+  $('cntStories').textContent = $('statStories').textContent = snap.size;
+  $('storyList').innerHTML = '';
+  snap.forEach(d => {
+    const v = d.data();
+    const row = document.createElement('div');
+    row.className = 'glass story-row';
+    row.innerHTML = `<div><h3>${v.title || 'Untitled Story'}</h3><div class="hint">${v.excerpt || ''}</div></div><button class="btn btn-danger btn-sm">Delete</button>`;
+    row.querySelector('button').onclick = async () => { await deleteDoc(doc(db, 'siteStories', d.id)); toast('Story deleted'); refreshStories(); };
+    $('storyList').appendChild(row);
+  });
+}
+
+async function refreshContent() {
+  const snap = await getDoc(doc(db, 'siteContent', 'home'));
+  if (snap.exists()) {
+    const v = snap.data();
+    $('contentHeadline').value = v.headline || '';
+    $('contentSubheadline').value = v.subheadline || '';
+    $('contentAbout').value = v.about || '';
+  }
+}
+
+async function refreshTheme() {
+  const snap = await getDoc(doc(db, 'siteSettings', 'theme'));
+  if (snap.exists()) {
+    const v = snap.data();
+    if (v.primary) { $('themePrimary').value = v.primary; document.documentElement.style.setProperty('--accent', v.primary); }
+    if (v.accent) { $('themeAccent').value = v.accent; document.documentElement.style.setProperty('--accent-2', v.accent); }
+    if (v.skyMode) { $('themeSkyMode').value = v.skyMode; forcedMode = v.skyMode; updateSky(); }
+  }
+}
+
+async function refreshAll() {
+  await Promise.allSettled([refreshPhotos(), refreshVideos(), refreshStories(), refreshContent(), refreshTheme()]);
+}
+
+/* Mutations */
+$('uploadPhotoBtn').addEventListener('click', async () => {
+  const file = $('photoFile').files[0];
+  if (!file) return toast('Select an image file first');
+  try {
+    toast('Uploading photo to Cloudinary...');
+    const res = await uploadToCloudinary(file);
+    await addDoc(collection(db, 'sitePhotos'), { title: $('photoTitle').value.trim() || file.name, url: res.secure_url, publicId: res.public_id, createdAt: serverTimestamp() });
+    $('photoTitle').value = ''; $('photoFile').value = '';
+    toast('Photo saved'); refreshPhotos();
+  } catch (e) { toast('Error: ' + e.message); }
+});
+
+$('uploadVideoBtn').addEventListener('click', async () => {
+  const file = $('videoFile').files[0];
+  if (!file) return toast('Select a video file first');
+  try {
+    toast('Uploading video to Cloudinary...');
+    const res = await uploadToCloudinary(file);
+    await addDoc(collection(db, 'siteVideos'), { title: $('videoTitle').value.trim() || file.name, url: res.secure_url, publicId: res.public_id, createdAt: serverTimestamp() });
+    $('videoTitle').value = ''; $('videoFile').value = '';
+    toast('Video saved'); refreshVideos();
+  } catch (e) { toast('Error: ' + e.message); }
+});
+
+$('saveStoryBtn').addEventListener('click', async () => {
+  const title = $('storyTitle').value.trim();
+  if (!title) return toast('Enter a story title');
+  await addDoc(collection(db, 'siteStories'), { title, cover: $('storyCover').value.trim(), excerpt: $('storyExcerpt').value.trim(), body: $('storyBody').value.trim(), createdAt: serverTimestamp() });
+  $('storyTitle').value = ''; $('storyCover').value = ''; $('storyExcerpt').value = ''; $('storyBody').value = '';
+  toast('Story published'); refreshStories();
+});
+
+$('saveContentBtn').addEventListener('click', async () => {
+  await setDoc(doc(db, 'siteContent', 'home'), { headline: $('contentHeadline').value.trim(), subheadline: $('contentSubheadline').value.trim(), about: $('contentAbout').value.trim(), updatedAt: serverTimestamp() }, { merge: true });
+  toast('Site content saved');
+});
+
+$('saveThemeBtn').addEventListener('click', async () => {
+  const skyMode = $('themeSkyMode').value;
+  await setDoc(doc(db, 'siteSettings', 'theme'), { primary: $('themePrimary').value, accent: $('themeAccent').value, skyMode, updatedAt: serverTimestamp() }, { merge: true });
+  forcedMode = skyMode; updateSky();
+  toast('Theme settings saved');
+});
 </script>
 </body>
 </html>

@@ -1,503 +1,526 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The AD Life — Motion Graphics Admin Dashboard</title>
+<title>Admin Console — The AD Life</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--slate-bg:rgba(248,250,252,.78);--slate-card:rgba(255,255,255,.72);--slate-border:rgba(148,163,184,.32);--ink:#0f172a;--muted:#475569;--accent:#2563eb;--accent-2:#0ea5e9;--danger:#dc2626;--radius:18px;--shadow:0 12px 32px rgba(15,23,42,.12);--sky-p:0}
-body.night{--slate-bg:rgba(15,23,42,.72);--slate-card:rgba(30,41,59,.68);--slate-border:rgba(148,163,184,.22);--ink:#f1f5f9;--muted:#cbd5e1;--shadow:0 14px 36px rgba(2,6,23,.45)}
+:root{--bg:#F8FAFC;--surface:#FFFFFF;--surface-2:#F1F5F9;--border:#E2E8F0;--text:#0F172A;--muted:#64748B;--primary:#1E3A5F;--accent:#2563EB;--accent-hover:#1D4ED8;--accent-soft:#EFF6FF;--danger:#DC2626;--danger-soft:#FEF2F2;--success:#059669;--success-soft:#ECFDF5;--shadow-sm:0 1px 2px rgba(15,23,42,.05);--shadow:0 4px 12px rgba(15,23,42,.06);--shadow-lg:0 12px 32px rgba(15,23,42,.08);--radius:12px;--sidebar-w:240px}
+[data-theme="dark"]{--bg:#0B1120;--surface:#0F172A;--surface-2:#1E293B;--border:#1E293B;--text:#F8FAFC;--muted:#94A3B8;--accent:#3B82F6;--accent-hover:#2563EB;--accent-soft:rgba(59,130,246,.14);--danger-soft:rgba(220,38,38,.14);--success-soft:rgba(5,150,105,.14);--shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow:0 4px 12px rgba(0,0,0,.35);--shadow-lg:0 12px 32px rgba(0,0,0,.45)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
-body{background:#38bdf8;transition:color .4s ease}
-h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}
-
-/* Scroll-driven Sky Stage */
-.sky-stage{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#0284c7 0%,#38bdf8 48%,#bae6fd 100%);transition:background .25s linear}
-.celestial{position:absolute;width:110px;height:110px;border-radius:50%;transform:translate(-50%,-50%);will-change:left,top,opacity,box-shadow}
-#sun{background:radial-gradient(circle at 35% 35%,#fff7ed,#fde047 55%,#f59e0b 100%);box-shadow:0 0 60px rgba(253,224,71,.75),0 0 120px rgba(245,158,11,.45)}
-#moon{background:radial-gradient(circle at 30% 30%,#f8fafc,#cbd5e1 65%,#94a3b8 100%);box-shadow:0 0 42px rgba(226,232,240,.6),0 0 90px rgba(148,163,184,.35);opacity:0}
-#stars{position:absolute;inset:0;opacity:0;transition:opacity .25s linear}
-.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3.2s infinite ease-in-out}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.25)}}
-
-/* Drifting Clouds */
-.cloud{position:absolute;background:rgba(255,255,255,.76);border-radius:999px;filter:blur(1px);animation:drift linear infinite;will-change:transform}
-.cloud::before,.cloud::after{content:'';position:absolute;background:inherit;border-radius:50%}
-.cloud::before{width:46%;height:140%;top:-55%;left:18%}
-.cloud::after{width:38%;height:120%;top:-40%;right:16%}
-.c1{width:190px;height:52px;top:14%;left:-220px;animation-duration:48s}
-.c2{width:240px;height:62px;top:24%;left:-260px;animation-duration:66s;animation-delay:-18s;opacity:.68}
-.c3{width:150px;height:40px;top:36%;left:-180px;animation-duration:54s;animation-delay:-32s;opacity:.55}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 420px))}}
-
-/* Horizon Waves */
-.waves{position:fixed;left:0;right:0;bottom:0;height:190px;z-index:-1;pointer-events:none;overflow:hidden}
-.wave{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:waveMove linear infinite}
-.wave.w1{animation-duration:22s;opacity:.45}
-.wave.w2{animation-duration:15s;animation-direction:reverse;opacity:.65}
-.wave.w3{animation-duration:28s;opacity:.85}
-@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* Floating Motion UI */
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.float-soft{animation:floatY 6s ease-in-out infinite}
-.float-delay{animation:floatY 7s ease-in-out infinite -2s}
-
-/* Frosted Editorial Slate Layout */
-.glass{background:var(--slate-card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--slate-border);border-radius:var(--radius);box-shadow:var(--shadow)}
-.shell{max-width:1280px;margin:0 auto;padding:24px 20px 160px}
-.topbar{position:sticky;top:14px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;margin-bottom:24px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}
-.brand h1{font-size:1.75rem;line-height:1;letter-spacing:.01em}
-.badge{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:rgba(37,99,235,.14);color:var(--accent);border:1px solid rgba(37,99,235,.28)}
-.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-
-.btn{border:1px solid var(--slate-border);background:var(--slate-bg);color:var(--ink);padding:9px 15px;border-radius:11px;font:600 .86rem Inter,sans-serif;cursor:pointer;transition:transform .16s ease,background .16s ease,filter .16s ease}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
-.btn-primary{background:linear-gradient(135deg,#2563eb,#0ea5e9);border-color:transparent;color:#fff}
-.btn-danger{color:var(--danger);border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.08)}
-.btn-sm{padding:6px 10px;font-size:.78rem}
-
-/* Auth Gate */
-.auth-wrap{min-height:86vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-card{width:100%;max-width:420px;padding:34px 28px;text-align:center}
-.auth-card h1{font-size:2.3rem;margin-bottom:6px}
-.auth-card p{color:var(--muted);font-size:.92rem;margin-bottom:22px}
-.field{display:flex;flex-direction:column;gap:6px;text-align:left;margin-bottom:13px}
-.field label{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.field input,.field textarea,.field select{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--slate-border);background:rgba(255,255,255,.85);color:#0f172a;font:500 .9rem Inter,sans-serif}
-.field textarea{min-height:110px;resize:vertical}
-.auth-err{color:#dc2626;font-size:.82rem;margin-top:10px;min-height:18px}
-
-/* Dashboard Grid */
-.layout{display:grid;grid-template-columns:235px 1fr;gap:20px;align-items:start}
-@media(max-width:900px){.layout{grid-template-columns:1fr}}
-.nav{position:sticky;top:96px;padding:12px;display:flex;flex-direction:column;gap:6px}
-@media(max-width:900px){.nav{position:static;flex-direction:row;overflow-x:auto}}
-.nav-btn{border:0;background:transparent;color:var(--ink);text-align:left;padding:11px 14px;border-radius:12px;font:600 .88rem Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
-.nav-btn:hover{background:rgba(37,99,235,.1)}
-.nav-btn.active{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff}
-.pill{font-size:.72rem;padding:2px 8px;border-radius:999px;background:rgba(15,23,42,.1);color:inherit}
-.nav-btn.active .pill{background:rgba(255,255,255,.24)}
-
-.panel{display:none;flex-direction:column;gap:20px}
-.panel.active{display:flex}
-.card{padding:22px}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.card-head h2{font-size:1.9rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
-.stat{padding:18px}
-.stat .label{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
-.stat .val{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;line-height:1.1;margin-top:6px}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:720px){.grid-2{grid-template-columns:1fr}}
-.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.media-item{overflow:hidden;display:flex;flex-direction:column}
-.media-item img,.media-item video{width:100%;height:150px;object-fit:cover;background:#0f172a;display:block}
-.media-body{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.84rem}
-.story-list{display:flex;flex-direction:column;gap:12px}
-.story-row{padding:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.hint{font-size:.8rem;color:var(--muted)}
-.toast{position:fixed;right:20px;bottom:20px;z-index:50;padding:12px 18px;border-radius:12px;background:#0f172a;color:#f8fafc;font:600 .85rem Inter,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .25s ease}
-.toast.show{opacity:1;transform:translateY(0)}
-.hidden{display:none!important}#appView{display:none}
-.spacer-note{text-align:center;padding:34px 16px;color:var(--muted);font-size:.86rem}
+html,body{height:100%;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+svg{width:18px;height:18px;flex-shrink:0;stroke-width:1.8}
+#authView{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 0%,rgba(37,99,235,.07),transparent 55%),var(--bg)}
+.auth-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:36px 32px;box-shadow:var(--shadow-lg)}
+.brand-mark{width:40px;height:40px;border-radius:10px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;letter-spacing:-.02em;margin-bottom:20px}
+.auth-card h1{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.auth-sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px}
+.input,.textarea,.select{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.textarea{min-height:110px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:8px;border:1px solid transparent;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--accent-hover)}
+.btn-secondary{background:var(--surface);border-color:var(--border);color:var(--text)}
+.btn-secondary:hover:not(:disabled){background:var(--surface-2)}
+.btn-danger{background:var(--danger-soft);color:var(--danger);border-color:transparent}
+.btn-danger:hover:not(:disabled){background:var(--danger);color:#fff}
+.btn-sm{padding:6px 10px;font-size:12px}
+.btn-full{width:100%;padding:10px 14px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:18px 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-error{display:none;margin-bottom:16px;padding:10px 12px;border-radius:8px;background:var(--danger-soft);color:var(--danger);font-size:13px;border:1px solid rgba(220,38,38,.2)}
+.auth-error.show{display:block}
+#appView{display:none;min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:40;transition:transform .2s ease}
+.sb-head{height:60px;padding:0 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.sb-logo{width:30px;height:30px;border-radius:8px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.sb-title{font-weight:700;font-size:14px;letter-spacing:-.01em}
+.sb-nav{flex:1;padding:12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.nav-item{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;border:none;background:transparent;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;text-align:left;transition:all .12s}
+.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav-badge{margin-left:auto;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.nav-item.active .nav-badge{background:rgba(37,99,235,.15);color:var(--accent)}
+.sb-foot{padding:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.role-chip{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:var(--surface-2)}
+.role-avatar{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.role-name{font-size:13px;font-weight:600;line-height:1.2}
+.role-sub{font-size:11px;color:var(--muted)}
+.main-wrap{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;height:60px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:30}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar-title{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.mobile-toggle{display:none}
+.content{padding:24px;max-width:1200px;width:100%;margin:0 auto}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+.kpi-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:500;margin-bottom:10px}
+.kpi-icon{width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.kpi-val{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kpi-foot{font-size:12px;color:var(--muted);margin-top:6px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-head h2{font-size:15px;font-weight:600}
+.quick-actions{display:flex;flex-wrap:wrap;gap:10px}
+.dropzone{border:1.5px dashed var(--border);border-radius:var(--radius);padding:28px 20px;text-align:center;background:var(--bg);cursor:pointer;transition:all .15s;margin-bottom:16px}
+.dropzone:hover,.dropzone.drag{border-color:var(--accent);background:var(--accent-soft)}
+.dropzone svg{width:28px;height:28px;color:var(--muted);margin-bottom:8px}
+.dropzone-text{font-size:13px;font-weight:500;margin-bottom:4px}
+.dropzone-sub{font-size:12px;color:var(--muted)}
+.preview-box{display:none;margin-bottom:14px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);align-items:center;gap:12px}
+.preview-box.show{display:flex}
+.preview-box img,.preview-box video{width:64px;height:48px;object-fit:cover;border-radius:6px;background:var(--surface-2)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.media-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.media-thumb{aspect-ratio:16/10;background:var(--surface-2);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.media-thumb img,.media-thumb video{width:100%;height:100%;object-fit:cover}
+.media-body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.media-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-actions{display:flex;gap:6px;margin-top:auto}
+.toolbar{display:flex;gap:4px;padding:6px;border:1px solid var(--border);border-bottom:none;border-radius:8px 8px 0 0;background:var(--surface-2);flex-wrap:wrap}
+.toolbar .btn{padding:4px 8px;font-size:12px;border-radius:6px}
+.toolbar + .textarea{border-radius:0 0 8px 8px;min-height:180px}
+.story-item{padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:var(--surface)}
+.story-item h4{font-size:13px;font-weight:600;margin-bottom:3px}
+.story-item p{font-size:12px;color:var(--muted)}
+.preset-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.preset-card{border:1.5px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;background:var(--surface);transition:all .15s;text-align:left}
+.preset-card:hover,.preset-card.selected{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.swatches{display:flex;gap:6px;margin-bottom:8px}
+.swatch{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.08)}
+.preset-name{font-size:13px;font-weight:600}
+.preset-desc{font-size:11px;color:var(--muted)}
+.color-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.color-picker{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface)}
+.color-picker input[type="color"]{width:32px;height:28px;border:none;background:none;cursor:pointer}
+.empty{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;border:1px dashed var(--border);border-radius:10px}
+.toast-wrap{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:100}
+.toast{background:var(--text);color:var(--surface);padding:10px 14px;border-radius:8px;font-size:13px;font-weight:500;box-shadow:var(--shadow-lg);animation:fadeIn .18s ease}
+.toast.err{background:var(--danger);color:#fff}
+.toast.ok{background:var(--success);color:#fff}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:960px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.story-grid,.grid-2{grid-template-columns:1fr}}
+@media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main-wrap{margin-left:0}.mobile-toggle{display:inline-flex}.content{padding:16px}.preset-grid,.color-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<div class="sky-stage" id="skyStage">
-  <div id="stars"></div>
-  <div class="celestial" id="sun"></div>
-  <div class="celestial" id="moon"></div>
-  <div class="cloud c1"></div>
-  <div class="cloud c2"></div>
-  <div class="cloud c3"></div>
+<div id="authView">
+<div class="auth-card">
+<div class="brand-mark">AD</div>
+<h1>Admin Console</h1>
+<p class="auth-sub">Sign in to manage photos, videos, stories, and site theme.</p>
+<div id="authError" class="auth-error" role="alert"></div>
+<form id="loginForm">
+<div class="field"><label for="loginEmail">Email</label><input id="loginEmail" class="input" type="email" placeholder="Enter admin email" required autocomplete="username"></div>
+<div class="field"><label for="loginPassword">Password</label><input id="loginPassword" class="input" type="password" placeholder="Enter password" required autocomplete="current-password"></div>
+<button id="loginBtn" type="submit" class="btn btn-primary btn-full">Sign In</button>
+</form>
+<div class="divider">or</div>
+<button id="googleLoginBtn" type="button" class="btn btn-secondary btn-full">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+Continue with Google
+</button>
 </div>
-
-<div class="waves" aria-hidden="true">
-  <svg class="wave w1" viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="rgba(14,165,233,0.45)" d="M0,120 C240,60 480,180 720,115 C960,50 1200,170 1440,115 L1440,200 L0,200 Z"/></svg>
-  <svg class="wave w2" viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="rgba(2,132,199,0.52)" d="M0,145 C280,95 520,190 780,135 C1040,80 1240,175 1440,135 L1440,200 L0,200 Z"/></svg>
-  <svg class="wave w3" viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="rgba(15,23,42,0.58)" d="M0,165 C220,125 480,195 720,155 C960,115 1220,190 1440,155 L1440,200 L0,200 Z"/></svg>
 </div>
-
-<!-- Auth View -->
-<div class="auth-wrap" id="authView">
-  <div class="glass auth-card float-soft">
-    <h1>The AD Life</h1>
-    <p>Editorial Slate Motion Graphics Admin Dashboard</p>
-    <form id="emailLoginForm">
-      <div class="field"><label>Admin Email</label><input type="email" id="loginEmail" placeholder="Enter admin email" required></div>
-      <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter password" required></div>
-      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px">Sign In with Email</button>
-    </form>
-    <button id="googleLoginBtn" class="btn" style="width:100%;margin-top:10px">Continue with Google</button>
-    <div class="auth-err" id="authError"></div>
-  </div>
+<div id="appView">
+<aside id="sidebar" class="sidebar">
+<div class="sb-head"><div class="sb-logo">AD</div><div class="sb-title">AD Life Studio</div></div>
+<nav class="sb-nav">
+<button class="nav-item active" data-tab="overview"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Overview</button>
+<button class="nav-item" data-tab="photos"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Photos<span id="badgePhotos" class="nav-badge">0</span></button>
+<button class="nav-item" data-tab="videos"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M22 7l-5 5 5 5V7z"/></svg>Videos<span id="badgeVideos" class="nav-badge">0</span></button>
+<button class="nav-item" data-tab="stories"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Stories<span id="badgeStories" class="nav-badge">0</span></button>
+<button class="nav-item" data-tab="content"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Site Content</button>
+<button class="nav-item" data-tab="theme"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="16" cy="10.5" r="1" fill="currentColor"/><circle cx="8" cy="10.5" r="1" fill="currentColor"/></svg>Theme</button>
+</nav>
+<div class="sb-foot">
+<div class="role-chip"><div class="role-avatar">SA</div><div><div class="role-name">Super Admin</div><div class="role-sub">Authenticated</div></div></div>
+<a href="index.html" target="_blank" rel="noopener" class="btn btn-secondary btn-full btn-sm"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>View Live Site</a>
+<button id="logoutBtn" type="button" class="btn btn-danger btn-full btn-sm"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
 </div>
-
-<!-- Dashboard View -->
-<div class="shell hidden" id="appView">
-  <header class="glass topbar">
-    <div class="brand">
-      <h1>The AD Life</h1>
-      <span class="badge" id="skyBadge">☀ Day Sky</span>
-    </div>
-    <div class="top-actions">
-      <span class="hint" id="userEmailLabel"></span>
-      <button class="btn btn-danger btn-sm" id="logoutBtn">Sign Out</button>
-    </div>
-  </header>
-
-  <div class="layout">
-    <nav class="glass nav">
-      <button class="nav-btn active" data-tab="overview">Overview</button>
-      <button class="nav-btn" data-tab="photos">Photos <span class="pill" id="cntPhotos">0</span></button>
-      <button class="nav-btn" data-tab="videos">Videos <span class="pill" id="cntVideos">0</span></button>
-      <button class="nav-btn" data-tab="stories">Stories <span class="pill" id="cntStories">0</span></button>
-      <button class="nav-btn" data-tab="content">Site Content</button>
-      <button class="nav-btn" data-tab="theme">Theme Settings</button>
-    </nav>
-
-    <main>
-      <!-- Overview -->
-      <section class="panel active" id="panel-overview">
-        <div class="stats">
-          <div class="glass stat float-soft"><div class="label">Photos</div><div class="val" id="statPhotos">0</div></div>
-          <div class="glass stat float-delay"><div class="label">Videos</div><div class="val" id="statVideos">0</div></div>
-          <div class="glass stat float-soft"><div class="label">Stories</div><div class="val" id="statStories">0</div></div>
-          <div class="glass stat float-delay"><div class="label">Scroll Sky</div><div class="val" id="statSky">0%</div></div>
-        </div>
-        <div class="glass card">
-          <div class="card-head"><h2>Scroll-Reactive Motion Stage</h2><span class="badge">Sun → Sunset → Moon</span></div>
-          <p class="hint">Scroll down through the dashboard to smoothly transition the sky from daylight sun, through golden sunset, into a twinkling starry night with drifting clouds and horizon waves. All media uploads use Cloudinary preset <strong>adlife_upload</strong> (cloud <strong>thead</strong>) and sync in real time with Firebase Firestore.</p>
-        </div>
-      </section>
-
-      <!-- Photos -->
-      <section class="panel" id="panel-photos">
-        <div class="glass card">
-          <div class="card-head"><h2>Upload Photo</h2><span class="hint">Collection: sitePhotos</span></div>
-          <div class="grid-2">
-            <div class="field"><label>Title / Caption</label><input id="photoTitle" placeholder="Sunset over the bay"></div>
-            <div class="field"><label>Image File (Cloudinary)</label><input type="file" id="photoFile" accept="image/*"></div>
-          </div>
-          <button class="btn btn-primary" id="uploadPhotoBtn">Upload & Save Photo</button>
-        </div>
-        <div class="media-grid" id="photoGrid"></div>
-      </section>
-
-      <!-- Videos -->
-      <section class="panel" id="panel-videos">
-        <div class="glass card">
-          <div class="card-head"><h2>Upload Video</h2><span class="hint">Collection: siteVideos</span></div>
-          <div class="grid-2">
-            <div class="field"><label>Title</label><input id="videoTitle" placeholder="Ocean motion reel"></div>
-            <div class="field"><label>Video File (Cloudinary)</label><input type="file" id="videoFile" accept="video/*"></div>
-          </div>
-          <button class="btn btn-primary" id="uploadVideoBtn">Upload & Save Video</button>
-        </div>
-        <div class="media-grid" id="videoGrid"></div>
-      </section>
-
-      <!-- Stories -->
-      <section class="panel" id="panel-stories">
-        <div class="glass card">
-          <div class="card-head"><h2>Publish Story</h2><span class="hint">Collection: siteStories</span></div>
-          <div class="grid-2">
-            <div class="field"><label>Title</label><input id="storyTitle" placeholder="Morning light journal"></div>
-            <div class="field"><label>Cover Image URL (optional)</label><input id="storyCover" placeholder="https://res.cloudinary.com/..."></div>
-          </div>
-          <div class="field"><label>Excerpt</label><input id="storyExcerpt" placeholder="Short editorial summary"></div>
-          <div class="field"><label>Story Body</label><textarea id="storyBody" placeholder="Write your story..."></textarea></div>
-          <button class="btn btn-primary" id="saveStoryBtn">Save Story</button>
-        </div>
-        <div class="story-list" id="storyList"></div>
-      </section>
-
-      <!-- Site Content -->
-      <section class="panel" id="panel-content">
-        <div class="glass card">
-          <div class="card-head"><h2>Site Content</h2><span class="hint">Collection: siteContent / home</span></div>
-          <div class="field"><label>Hero Headline</label><input id="contentHeadline"></div>
-          <div class="field"><label>Hero Subheadline</label><input id="contentSubheadline"></div>
-          <div class="field"><label>About Text</label><textarea id="contentAbout"></textarea></div>
-          <button class="btn btn-primary" id="saveContentBtn">Save Content</button>
-        </div>
-      </section>
-
-      <!-- Theme Settings -->
-      <section class="panel" id="panel-theme">
-        <div class="glass card">
-          <div class="card-head"><h2>Theme Settings</h2><span class="hint">Document: siteSettings/theme</span></div>
-          <div class="grid-2">
-            <div class="field"><label>Primary Color</label><input type="color" id="themePrimary" value="#2563eb"></div>
-            <div class="field"><label>Accent Color</label><input type="color" id="themeAccent" value="#0ea5e9"></div>
-          </div>
-          <div class="field"><label>Default Sky Mode</label>
-            <select id="themeSkyMode">
-              <option value="scroll">Scroll-Driven (Sun → Sunset → Moon)</option>
-              <option value="day">Locked Day</option>
-              <option value="sunset">Locked Sunset</option>
-              <option value="night">Locked Night</option>
-            </select>
-          </div>
-          <button class="btn btn-primary" id="saveThemeBtn">Save Theme</button>
-        </div>
-      </section>
-
-      <div class="spacer-note">Scroll down to preview the full Sun → Sunset → Moon motion sky transition.</div>
-    </main>
-  </div>
+</aside>
+<div class="main-wrap">
+<header class="topbar">
+<div class="topbar-left">
+<button id="menuToggle" type="button" class="btn btn-secondary btn-sm mobile-toggle" aria-label="Toggle Menu"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+<div id="pageTitle" class="topbar-title">Overview</div>
 </div>
-
-<div class="toast" id="toast"></div>
-
+<div class="topbar-right">
+<button type="button" class="btn btn-secondary btn-sm" data-goto="photos">+ Photo</button>
+<button type="button" class="btn btn-secondary btn-sm" data-goto="stories">+ Story</button>
+<button id="modeToggle" type="button" class="btn btn-secondary btn-sm" aria-label="Toggle theme"><svg id="modeIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+</div>
+</header>
+<main class="content">
+<section id="tab-overview" class="tab-panel active">
+<div class="kpi-grid">
+<div class="card"><div class="kpi-head"><span>Photos</span><div class="kpi-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div></div><div id="statPhotos" class="kpi-val">0</div><div class="kpi-foot">Gallery items</div></div>
+<div class="card"><div class="kpi-head"><span>Videos</span><div class="kpi-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M22 7l-5 5 5 5V7z"/></svg></div></div><div id="statVideos" class="kpi-val">0</div><div class="kpi-foot">Uploaded clips</div></div>
+<div class="card"><div class="kpi-head"><span>Stories</span><div class="kpi-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div></div><div id="statStories" class="kpi-val">0</div><div class="kpi-foot">Published entries</div></div>
+<div class="card"><div class="kpi-head"><span>Active Theme</span><div class="kpi-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div></div><div id="statTheme" class="kpi-val" style="font-size:18px;padding-top:6px">Executive</div><div class="kpi-foot">Site palette preset</div></div>
+</div>
+<div class="card" style="margin-bottom:20px">
+<div class="section-head"><h2>Quick Actions</h2></div>
+<div class="quick-actions">
+<button type="button" class="btn btn-primary" data-goto="photos">Upload Photo</button>
+<button type="button" class="btn btn-secondary" data-goto="videos">Upload Video</button>
+<button type="button" class="btn btn-secondary" data-goto="stories">Write Story</button>
+<button type="button" class="btn btn-secondary" data-goto="content">Edit Site Content</button>
+<button type="button" class="btn btn-secondary" data-goto="theme">Customize Theme</button>
+</div>
+</div>
+<div class="grid-2">
+<div class="card"><div class="section-head"><h2>Recent Photos</h2><button type="button" class="btn btn-secondary btn-sm" data-goto="photos">View all</button></div><div id="recentPhotos" class="media-grid" style="grid-template-columns:repeat(2,1fr)"></div></div>
+<div class="card"><div class="section-head"><h2>Recent Stories</h2><button type="button" class="btn btn-secondary btn-sm" data-goto="stories">View all</button></div><div id="recentStories"></div></div>
+</div>
+</section>
+<section id="tab-photos" class="tab-panel">
+<div class="card" style="margin-bottom:20px">
+<div class="section-head"><h2>Upload Photo</h2></div>
+<div id="photoDrop" class="dropzone"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><div class="dropzone-text">Drop an image here, or click to browse</div><div class="dropzone-sub">PNG, JPG, WEBP via Cloudinary</div><input id="photoFile" type="file" accept="image/*" hidden></div>
+<div id="photoPreview" class="preview-box"><img id="photoPreviewImg" alt="Preview"><span id="photoPreviewName" style="font-size:13px;font-weight:500"></span></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><input id="photoTitle" class="input" style="flex:1;min-width:200px" placeholder="Photo title (optional)"><button id="uploadPhotoBtn" type="button" class="btn btn-primary">Upload Photo</button></div>
+</div>
+<div class="card"><div class="section-head"><h2>Photo Library</h2></div><div id="photoList" class="media-grid"></div></div>
+</section>
+<section id="tab-videos" class="tab-panel">
+<div class="card" style="margin-bottom:20px">
+<div class="section-head"><h2>Upload Video</h2></div>
+<div id="videoDrop" class="dropzone"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><div class="dropzone-text">Drop a video here, or click to browse</div><div class="dropzone-sub">MP4, MOV, WEBM via Cloudinary</div><input id="videoFile" type="file" accept="video/*" hidden></div>
+<div id="videoPreview" class="preview-box"><video id="videoPreviewEl" muted></video><span id="videoPreviewName" style="font-size:13px;font-weight:500"></span></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><input id="videoTitle" class="input" style="flex:1;min-width:200px" placeholder="Video title (optional)"><button id="uploadVideoBtn" type="button" class="btn btn-primary">Upload Video</button></div>
+</div>
+<div class="card"><div class="section-head"><h2>Video Library</h2></div><div id="videoList" class="media-grid"></div></div>
+</section>
+<section id="tab-stories" class="tab-panel">
+<div class="story-grid">
+<div class="card">
+<div class="section-head"><h2>New Story</h2></div>
+<div class="field"><label for="storyTitle">Title</label><input id="storyTitle" class="input" placeholder="Enter story title"></div>
+<div class="field"><label for="storyCover">Cover Image URL</label><input id="storyCover" class="input" placeholder="https://..."></div>
+<div class="field"><label for="storyExcerpt">Excerpt</label><input id="storyExcerpt" class="input" placeholder="Short summary shown in previews"></div>
+<div class="field"><label for="storyBody">Body</label>
+<div class="toolbar">
+<button type="button" class="btn btn-secondary" data-fmt="bold"><b>B</b></button>
+<button type="button" class="btn btn-secondary" data-fmt="italic"><i>I</i></button>
+<button type="button" class="btn btn-secondary" data-fmt="h2">H2</button>
+<button type="button" class="btn btn-secondary" data-fmt="quote">Quote</button>
+<button type="button" class="btn btn-secondary" data-fmt="list">List</button>
+</div>
+<textarea id="storyBody" class="textarea" placeholder="Write your story..."></textarea>
+</div>
+<button id="saveStoryBtn" type="button" class="btn btn-primary">Publish Story</button>
+</div>
+<div class="card"><div class="section-head"><h2>Published Stories</h2></div><div id="storyList"></div></div>
+</div>
+</section>
+<section id="tab-content" class="tab-panel">
+<div class="card" style="max-width:760px">
+<div class="section-head"><h2>Homepage Content</h2></div>
+<div class="field"><label for="contentHeadline">Headline</label><input id="contentHeadline" class="input" placeholder="Main headline"></div>
+<div class="field"><label for="contentSubheadline">Subheadline</label><input id="contentSubheadline" class="input" placeholder="Supporting subtitle"></div>
+<div class="field"><label for="contentAbout">About</label><textarea id="contentAbout" class="textarea" style="min-height:150px" placeholder="About section copy"></textarea></div>
+<button id="saveContentBtn" type="button" class="btn btn-primary">Save Content</button>
+</div>
+</section>
+<section id="tab-theme" class="tab-panel">
+<div class="card" style="max-width:760px">
+<div class="section-head"><h2>Theme Settings</h2></div>
+<div class="preset-grid">
+<button type="button" class="preset-card" data-preset="executive" data-primary="#1E3A5F" data-accent="#2563EB" data-mode="light"><div class="swatches"><span class="swatch" style="background:#F8FAFC"></span><span class="swatch" style="background:#1E3A5F"></span><span class="swatch" style="background:#2563EB"></span></div><div class="preset-name">Executive Light</div><div class="preset-desc">Clean slate canvas & crisp navy/blue</div></button>
+<button type="button" class="preset-card" data-preset="midnight" data-primary="#0F172A" data-accent="#3B82F6" data-mode="dark"><div class="swatches"><span class="swatch" style="background:#0B1120"></span><span class="swatch" style="background:#0F172A"></span><span class="swatch" style="background:#3B82F6"></span></div><div class="preset-name">Midnight Pro</div><div class="preset-desc">Focused dark mode & vibrant blue</div></button>
+<button type="button" class="preset-card" data-preset="editorial" data-primary="#292524" data-accent="#B45309" data-mode="light"><div class="swatches"><span class="swatch" style="background:#FAF9F6"></span><span class="swatch" style="background:#292524"></span><span class="swatch" style="background:#B45309"></span></div><div class="preset-name">Warm Editorial</div><div class="preset-desc">Soft stone neutral & amber accent</div></button>
+<button type="button" class="preset-card" data-preset="teal" data-primary="#134E4A" data-accent="#0D9488" data-mode="light"><div class="swatches"><span class="swatch" style="background:#F8FAFC"></span><span class="swatch" style="background:#134E4A"></span><span class="swatch" style="background:#0D9488"></span></div><div class="preset-name">Slate Teal</div><div class="preset-desc">Calm modern slate & refined teal</div></button>
+</div>
+<div class="color-row">
+<div class="field"><label for="themePrimary">Primary Color</label><div class="color-picker"><input id="themePrimary" type="color" value="#1E3A5F"><span id="themePrimaryVal">#1E3A5F</span></div></div>
+<div class="field"><label for="themeAccent">Accent Color</label><div class="color-picker"><input id="themeAccent" type="color" value="#2563EB"><span id="themeAccentVal">#2563EB</span></div></div>
+</div>
+<div class="field"><label for="themeSkyMode">Appearance Mode</label><select id="themeSkyMode" class="select"><option value="light">Light</option><option value="dark">Dark</option><option value="auto">System / Auto</option></select></div>
+<button id="saveThemeBtn" type="button" class="btn btn-primary">Save Theme</button>
+</div>
+</section>
+</main>
+</div>
+</div>
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getAuth, setPersistence, browserSessionPersistence, onAuthStateChanged, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, getDoc, setDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBOUFphtrJLVdcjmdOdTNQpVwQYqjGpwEM",
-  authDomain: "ad-website-9aaf5.firebaseapp.com",
-  projectId: "ad-website-9aaf5",
-  storageBucket: "ad-website-9aaf5.firebasestorage.app",
-  messagingSenderId: "1152229457",
-  appId: "1:1152229457:web:3716c2574a8f0b67241870",
-  measurementId: "G-4E8HRGE9OX"
+apiKey: "AIzaSyBOUFphtrJLVdcjmdOdTNQpVwQYqjGpwEM",
+authDomain: "ad-website-9aaf5.firebaseapp.com",
+projectId: "ad-website-9aaf5",
+storageBucket: "ad-website-9aaf5.firebasestorage.app",
+messagingSenderId: "1152229457",
+appId: "1:1152229457:web:3716c2574a8f0b67241870",
+measurementId: "G-4E8HRGE9OX"
 };
 const ADMIN_EMAIL = "ad.oct.2003@gmail.com";
 const CLOUD_NAME = "thead";
 const UPLOAD_PRESET = "adlife_upload";
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app); const persistenceReady = setPersistence(auth, browserSessionPersistence).catch(e => console.error('Session persistence error:', e));
+const auth = getAuth(app);
 const db = getFirestore(app);
-const googleProvider = new GoogleAuthProvider();
+await setPersistence(auth, browserSessionPersistence);
 
-const $ = id => document.getElementById(id);
-const toast = msg => { const el = $('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2800); };
+const $ = (id) => document.getElementById(id);
+const isAuthorized = (user) => Boolean(user && user.email?.toLowerCase() === ADMIN_EMAIL && user.emailVerified);
+const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-/* Build twinkling stars */
-const starsWrap = $('stars');
-for (let i = 0; i < 95; i++) {
-  const s = document.createElement('div');
-  s.className = 'star';
-  const size = Math.random() * 2.5 + 1;
-  s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*62}%;animation-delay:${Math.random()*3.5}s`;
-  starsWrap.appendChild(s);
+const toast = (msg, type = "") => {
+const el = document.createElement("div");
+el.className = "toast " + type;
+el.textContent = msg;
+$("toastWrap").appendChild(el);
+setTimeout(() => el.remove(), 3200);
+};
+const showAuthError = (msg) => {
+const el = $("authError");
+el.textContent = msg;
+el.classList.toggle("show", Boolean(msg));
+};
+
+const titles = { overview: "Overview", photos: "Photos", videos: "Videos", stories: "Stories", content: "Site Content", theme: "Theme" };
+const switchTab = (name) => {
+document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + name));
+$("pageTitle").textContent = titles[name] || "Overview";
+$("sidebar").classList.remove("open");
+};
+document.querySelectorAll(".nav-item").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.goto)));
+$("menuToggle").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+
+const applyMode = (mode) => {
+const dark = mode === "dark";
+document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+localStorage.setItem("admin_theme_mode", dark ? "dark" : "light");
+$("modeIcon").innerHTML = dark ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>' : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+};
+applyMode(localStorage.getItem("admin_theme_mode") || "light");
+$("modeToggle").addEventListener("click", () => applyMode(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+$("loginForm").addEventListener("submit", async (e) => {
+e.preventDefault();
+showAuthError("");
+const btn = $("loginBtn");
+btn.disabled = true; btn.textContent = "Signing in...";
+try {
+const cred = await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+if (!isAuthorized(cred.user)) { await signOut(auth); showAuthError("Access denied. This account is not authorised."); }
+} catch (err) {
+showAuthError(err.code === "auth/invalid-credential" ? "Invalid email or password." : "Sign-in failed. Please try again.");
+} finally {
+btn.disabled = false; btn.textContent = "Sign In";
 }
-
-/* Scroll-reactive Sun -> Sunset -> Moon sky engine */
-const lerp = (a,b,t) => a + (b-a)*t;
-const mixRGB = (c1,c2,t) => `rgb(${Math.round(lerp(c1[0],c2[0],t))},${Math.round(lerp(c1[1],c2[1],t))},${Math.round(lerp(c1[2],c2[2],t))})`;
-let forcedMode = 'scroll';
-
-function updateSky() {
-  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  let p = forcedMode === 'day' ? 0 : forcedMode === 'sunset' ? 0.5 : forcedMode === 'night' ? 1 : Math.min(1, Math.max(0, window.scrollY / max));
-  const stage = $('skyStage');
-  let topC, midC, botC;
-  if (p < 0.5) {
-    const t = p / 0.5;
-    topC = mixRGB([2,132,199],[124,45,18],t);
-    midC = mixRGB([56,189,248],[249,115,22],t);
-    botC = mixRGB([186,230,253],[253,186,116],t);
-  } else {
-    const t = (p - 0.5) / 0.5;
-    topC = mixRGB([124,45,18],[2,6,23],t);
-    midC = mixRGB([249,115,22],[15,23,42],t);
-    botC = mixRGB([253,186,116],[30,41,59],t);
-  }
-  stage.style.background = `linear-gradient(180deg,${topC} 0%,${midC} 52%,${botC} 100%)`;
-
-  const sun = $('sun'), moon = $('moon');
-  const sunT = Math.min(1, p / 0.65);
-  sun.style.left = `${lerp(18, 72, sunT)}%`;
-  sun.style.top = `${lerp(18, 92, sunT)}%`;
-  sun.style.opacity = String(Math.max(0, 1 - p * 1.65));
-
-  const moonT = Math.max(0, (p - 0.35) / 0.65);
-  moon.style.left = `${lerp(24, 78, moonT)}%`;
-  moon.style.top = `${lerp(88, 20, moonT)}%`;
-  moon.style.opacity = String(Math.min(1, Math.max(0, (p - 0.38) * 1.8)));
-
-  starsWrap.style.opacity = String(Math.min(1, Math.max(0, (p - 0.35) * 1.65)));
-  document.body.classList.toggle('night', p > 0.62);
-  $('statSky').textContent = `${Math.round(p * 100)}%`;
-  $('skyBadge').textContent = p < 0.34 ? '☀ Day Sky' : p < 0.68 ? '🌅 Sunset Sky' : '🌙 Night Sky';
-}
-window.addEventListener('scroll', updateSky, { passive: true });
-window.addEventListener('resize', updateSky);
-updateSky();
-
-/* Navigation tabs */
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    $('panel-' + btn.dataset.tab).classList.add('active');
-  });
 });
 
-/* Cloudinary Upload helper */
-async function uploadToCloudinary(file) {
-  const fd = new FormData();
-  fd.append('file', file);
-  fd.append('upload_preset', UPLOAD_PRESET);
-  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, { method: 'POST', body: fd });
-  if (!res.ok) throw new Error('Cloudinary upload failed');
-  return res.json();
+$("googleLoginBtn").addEventListener("click", async () => {
+showAuthError("");
+const btn = $("googleLoginBtn");
+btn.disabled = true;
+try {
+const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+if (!isAuthorized(cred.user)) { await signOut(auth); showAuthError("Access denied. This account is not authorised."); }
+} catch (err) {
+if (err.code !== "auth/popup-closed-by-user") showAuthError("Google sign-in failed. Please try again.");
+} finally {
+btn.disabled = false;
 }
-
-/* Auth Handlers */
-$('emailLoginForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  $('authError').textContent = '';
-  try {
-    await persistenceReady; await signInWithEmailAndPassword(auth, $('loginEmail').value.trim(), $('loginPassword').value);
-  } catch (err) { $('authError').textContent = err.message; }
-});
-$('googleLoginBtn').addEventListener('click', async () => {
-  $('authError').textContent = '';
-  try { await persistenceReady; await signInWithPopup(auth, googleProvider); }
-  catch (err) { $('authError').textContent = err.message; }
-});
-function showLogin() { $('appView').classList.add('hidden'); $('appView').style.display = 'none'; $('authView').classList.remove('hidden'); $('authView').style.display = 'flex'; $('userEmailLabel').textContent = ''; } function showDashboard(user) { $('authView').classList.add('hidden'); $('authView').style.display = 'none'; $('appView').classList.remove('hidden'); $('appView').style.display = 'block'; $('userEmailLabel').textContent = 'Super Admin'; } $('logoutBtn').addEventListener('click', async () => { try { await signOut(auth); } catch (err) { console.error('Logout error:', err); } finally { $('authError').textContent = ''; $('loginPassword').value = ''; showLogin(); } });
-
-onAuthStateChanged(auth, async user => {
-  if (!user) {
-    $('authView').classList.remove('hidden'); $('authView').style.display = 'flex';
-    $('appView').classList.add('hidden'); $('appView').style.display = 'none';
-    return;
-  }
-  if (!(user && user.email?.toLowerCase() === ADMIN_EMAIL && user.emailVerified)) { showLogin();
-    $('authError').textContent = `Access denied for ${user.email}. Admin only.`;
-    await signOut(auth);
-    return;
-  }
-  $('userEmailLabel').textContent = 'Super Admin';
-  $('authView').classList.add('hidden'); $('authView').style.display = 'none';
-  $('appView').classList.remove('hidden'); $('appView').style.display = 'block';
-  await refreshAll();
-  updateSky();
 });
 
-/* Firestore Data Loaders */
-async function refreshPhotos() {
-  const snap = await getDocs(collection(db, 'sitePhotos'));
-  $('cntPhotos').textContent = $('statPhotos').textContent = snap.size;
-  $('photoGrid').innerHTML = '';
-  snap.forEach(d => {
-    const v = d.data();
-    const card = document.createElement('div');
-    card.className = 'glass media-item';
-    card.innerHTML = `<img src="${v.url || ''}" alt="${v.title || ''}" loading="lazy"><div class="media-body"><strong>${v.title || 'Untitled'}</strong><button class="btn btn-danger btn-sm">Delete</button></div>`;
-    card.querySelector('button').onclick = async () => { await deleteDoc(doc(db, 'sitePhotos', d.id)); toast('Photo deleted'); refreshPhotos(); };
-    $('photoGrid').appendChild(card);
-  });
+$("logoutBtn").addEventListener("click", async () => {
+const btn = $("logoutBtn");
+btn.disabled = true;
+try { await signOut(auth); } finally {
+$("appView").style.display = "none";
+$("authView").style.display = "flex";
+$("loginForm").reset();
+showAuthError("");
+btn.disabled = false;
 }
-
-async function refreshVideos() {
-  const snap = await getDocs(collection(db, 'siteVideos'));
-  $('cntVideos').textContent = $('statVideos').textContent = snap.size;
-  $('videoGrid').innerHTML = '';
-  snap.forEach(d => {
-    const v = d.data();
-    const card = document.createElement('div');
-    card.className = 'glass media-item';
-    card.innerHTML = `<video src="${v.url || ''}" controls preload="metadata"></video><div class="media-body"><strong>${v.title || 'Untitled'}</strong><button class="btn btn-danger btn-sm">Delete</button></div>`;
-    card.querySelector('button').onclick = async () => { await deleteDoc(doc(db, 'siteVideos', d.id)); toast('Video deleted'); refreshVideos(); };
-    $('videoGrid').appendChild(card);
-  });
-}
-
-async function refreshStories() {
-  const snap = await getDocs(collection(db, 'siteStories'));
-  $('cntStories').textContent = $('statStories').textContent = snap.size;
-  $('storyList').innerHTML = '';
-  snap.forEach(d => {
-    const v = d.data();
-    const row = document.createElement('div');
-    row.className = 'glass story-row';
-    row.innerHTML = `<div><h3>${v.title || 'Untitled Story'}</h3><div class="hint">${v.excerpt || ''}</div></div><button class="btn btn-danger btn-sm">Delete</button>`;
-    row.querySelector('button').onclick = async () => { await deleteDoc(doc(db, 'siteStories', d.id)); toast('Story deleted'); refreshStories(); };
-    $('storyList').appendChild(row);
-  });
-}
-
-async function refreshContent() {
-  const snap = await getDoc(doc(db, 'siteContent', 'home'));
-  if (snap.exists()) {
-    const v = snap.data();
-    $('contentHeadline').value = v.headline || '';
-    $('contentSubheadline').value = v.subheadline || '';
-    $('contentAbout').value = v.about || '';
-  }
-}
-
-async function refreshTheme() {
-  const snap = await getDoc(doc(db, 'siteSettings', 'theme'));
-  if (snap.exists()) {
-    const v = snap.data();
-    if (v.primary) { $('themePrimary').value = v.primary; document.documentElement.style.setProperty('--accent', v.primary); }
-    if (v.accent) { $('themeAccent').value = v.accent; document.documentElement.style.setProperty('--accent-2', v.accent); }
-    if (v.skyMode) { $('themeSkyMode').value = v.skyMode; forcedMode = v.skyMode; updateSky(); }
-  }
-}
-
-async function refreshAll() {
-  await Promise.allSettled([refreshPhotos(), refreshVideos(), refreshStories(), refreshContent(), refreshTheme()]);
-}
-
-/* Mutations */
-$('uploadPhotoBtn').addEventListener('click', async () => {
-  const file = $('photoFile').files[0];
-  if (!file) return toast('Select an image file first');
-  try {
-    toast('Uploading photo to Cloudinary...');
-    const res = await uploadToCloudinary(file);
-    await addDoc(collection(db, 'sitePhotos'), { title: $('photoTitle').value.trim() || file.name, url: res.secure_url, publicId: res.public_id, createdAt: serverTimestamp() });
-    $('photoTitle').value = ''; $('photoFile').value = '';
-    toast('Photo saved'); refreshPhotos();
-  } catch (e) { toast('Error: ' + e.message); }
 });
 
-$('uploadVideoBtn').addEventListener('click', async () => {
-  const file = $('videoFile').files[0];
-  if (!file) return toast('Select a video file first');
-  try {
-    toast('Uploading video to Cloudinary...');
-    const res = await uploadToCloudinary(file);
-    await addDoc(collection(db, 'siteVideos'), { title: $('videoTitle').value.trim() || file.name, url: res.secure_url, publicId: res.public_id, createdAt: serverTimestamp() });
-    $('videoTitle').value = ''; $('videoFile').value = '';
-    toast('Video saved'); refreshVideos();
-  } catch (e) { toast('Error: ' + e.message); }
+onAuthStateChanged(auth, async (user) => {
+if (isAuthorized(user)) {
+$("authView").style.display = "none";
+$("appView").style.display = "block";
+await loadAll();
+} else {
+$("appView").style.display = "none";
+$("authView").style.display = "flex";
+}
 });
 
-$('saveStoryBtn').addEventListener('click', async () => {
-  const title = $('storyTitle').value.trim();
-  if (!title) return toast('Enter a story title');
-  await addDoc(collection(db, 'siteStories'), { title, cover: $('storyCover').value.trim(), excerpt: $('storyExcerpt').value.trim(), body: $('storyBody').value.trim(), createdAt: serverTimestamp() });
-  $('storyTitle').value = ''; $('storyCover').value = ''; $('storyExcerpt').value = ''; $('storyBody').value = '';
-  toast('Story published'); refreshStories();
+const uploadToCloudinary = async (file) => {
+const fd = new FormData();
+fd.append("file", file);
+fd.append("upload_preset", UPLOAD_PRESET);
+const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, { method: "POST", body: fd });
+if (!res.ok) throw new Error("Upload failed");
+return res.json();
+};
+
+const bindDrop = (zoneId, inputId, previewId, elId, nameId, isVideo) => {
+const zone = $(zoneId), input = $(inputId);
+const show = (file) => {
+if (!file) return;
+$(elId).src = URL.createObjectURL(file);
+$(nameId).textContent = file.name;
+$(previewId).classList.add("show");
+};
+zone.addEventListener("click", () => input.click());
+input.addEventListener("change", () => show(input.files[0]));
+["dragover", "dragenter"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("drag"); }));
+["dragleave", "drop"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove("drag"); }));
+zone.addEventListener("drop", (e) => {
+const f = e.dataTransfer.files[0];
+if (f && (isVideo ? f.type.startsWith("video/") : f.type.startsWith("image/"))) {
+const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files; show(f);
+}
+});
+};
+bindDrop("photoDrop", "photoFile", "photoPreview", "photoPreviewImg", "photoPreviewName", false);
+bindDrop("videoDrop", "videoFile", "videoPreview", "videoPreviewEl", "videoPreviewName", true);
+
+const renderMedia = (list, col, isVideo) => {
+const el = $(isVideo ? "videoList" : "photoList");
+if (!list.length) { el.innerHTML = `<div class="empty">No ${isVideo ? "videos" : "photos"} uploaded yet.</div>`; return; }
+el.innerHTML = list.map((it) => `<div class="media-card"><div class="media-thumb">${isVideo ? `<video src="${esc(it.url)}" controls preload="metadata"></video>` : `<img src="${esc(it.url)}" alt="${esc(it.title)}" loading="lazy">`}</div><div class="media-body"><div class="media-title">${esc(it.title || "Untitled")}</div><div class="media-actions"><button type="button" class="btn btn-secondary btn-sm" style="flex:1" data-copy="${esc(it.url)}">Copy URL</button><button type="button" class="btn btn-danger btn-sm" data-del="${col}:${esc(it.id)}">Delete</button></div></div></div>`).join("");
+};
+
+const loadAll = async () => {
+try {
+const [pSnap, vSnap, sSnap, cSnap, tSnap] = await Promise.all([
+getDocs(query(collection(db, "sitePhotos"), orderBy("createdAt", "desc"))),
+getDocs(query(collection(db, "siteVideos"), orderBy("createdAt", "desc"))),
+getDocs(query(collection(db, "siteStories"), orderBy("createdAt", "desc"))),
+getDoc(doc(db, "siteContent", "home")),
+getDoc(doc(db, "siteSettings", "theme"))
+]);
+const photos = pSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+const videos = vSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+const stories = sSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+$("statPhotos").textContent = $("badgePhotos").textContent = photos.length;
+$("statVideos").textContent = $("badgeVideos").textContent = videos.length;
+$("statStories").textContent = $("badgeStories").textContent = stories.length;
+renderMedia(photos, "sitePhotos", false);
+renderMedia(videos, "siteVideos", true);
+$("recentPhotos").innerHTML = photos.slice(0, 4).map((p) => `<div class="media-card"><div class="media-thumb"><img src="${esc(p.url)}" alt="${esc(p.title)}" loading="lazy"></div></div>`).join("") || '<div class="empty" style="grid-column:1/-1">No photos yet</div>';
+$("storyList").innerHTML = stories.map((s) => `<div class="story-item"><div><h4>${esc(s.title || "Untitled")}</h4><p>${esc(s.excerpt || "")}</p></div><button type="button" class="btn btn-danger btn-sm" data-del="siteStories:${esc(s.id)}">Delete</button></div>`).join("") || '<div class="empty">No stories published yet.</div>';
+$("recentStories").innerHTML = stories.slice(0, 4).map((s) => `<div class="story-item"><div><h4>${esc(s.title || "Untitled")}</h4><p>${esc(s.excerpt || "")}</p></div></div>`).join("") || '<div class="empty">No stories yet</div>';
+if (cSnap.exists()) {
+const c = cSnap.data();
+$("contentHeadline").value = c.headline || "";
+$("contentSubheadline").value = c.subheadline || "";
+$("contentAbout").value = c.about || "";
+}
+if (tSnap.exists()) {
+const t = tSnap.data();
+if (t.primary) { $("themePrimary").value = t.primary; $("themePrimaryVal").textContent = t.primary.toUpperCase(); }
+if (t.accent) { $("themeAccent").value = t.accent; $("themeAccentVal").textContent = t.accent.toUpperCase(); }
+if (t.skyMode) { $("themeSkyMode").value = t.skyMode; $("statTheme").textContent = t.skyMode.charAt(0).toUpperCase() + t.skyMode.slice(1); }
+}
+} catch (err) { toast("Failed to load data.", "err"); }
+};
+
+document.addEventListener("click", async (e) => {
+const copy = e.target.closest("[data-copy]");
+if (copy) { await navigator.clipboard.writeText(copy.dataset.copy); toast("URL copied to clipboard.", "ok"); return; }
+const del = e.target.closest("[data-del]");
+if (del) {
+const [col, id] = del.dataset.del.split(":");
+if (!confirm("Delete this item permanently?")) return;
+try { await deleteDoc(doc(db, col, id)); toast("Item deleted.", "ok"); await loadAll(); } catch { toast("Delete failed.", "err"); }
+}
 });
 
-$('saveContentBtn').addEventListener('click', async () => {
-  await setDoc(doc(db, 'siteContent', 'home'), { headline: $('contentHeadline').value.trim(), subheadline: $('contentSubheadline').value.trim(), about: $('contentAbout').value.trim(), updatedAt: serverTimestamp() }, { merge: true });
-  toast('Site content saved');
+$("uploadPhotoBtn").addEventListener("click", async () => {
+const file = $("photoFile").files[0];
+if (!file) return toast("Select an image first.", "err");
+const btn = $("uploadPhotoBtn"); btn.disabled = true; btn.textContent = "Uploading...";
+try {
+const data = await uploadToCloudinary(file);
+await addDoc(collection(db, "sitePhotos"), { title: $("photoTitle").value.trim() || file.name, url: data.secure_url, publicId: data.public_id, createdAt: serverTimestamp() });
+$("photoFile").value = ""; $("photoTitle").value = ""; $("photoPreview").classList.remove("show");
+toast("Photo uploaded.", "ok"); await loadAll();
+} catch { toast("Photo upload failed.", "err"); } finally { btn.disabled = false; btn.textContent = "Upload Photo"; }
 });
 
-$('saveThemeBtn').addEventListener('click', async () => {
-  const skyMode = $('themeSkyMode').value;
-  await setDoc(doc(db, 'siteSettings', 'theme'), { primary: $('themePrimary').value, accent: $('themeAccent').value, skyMode, updatedAt: serverTimestamp() }, { merge: true });
-  forcedMode = skyMode; updateSky();
-  toast('Theme settings saved');
+$("uploadVideoBtn").addEventListener("click", async () => {
+const file = $("videoFile").files[0];
+if (!file) return toast("Select a video first.", "err");
+const btn = $("uploadVideoBtn"); btn.disabled = true; btn.textContent = "Uploading...";
+try {
+const data = await uploadToCloudinary(file);
+await addDoc(collection(db, "siteVideos"), { title: $("videoTitle").value.trim() || file.name, url: data.secure_url, publicId: data.public_id, createdAt: serverTimestamp() });
+$("videoFile").value = ""; $("videoTitle").value = ""; $("videoPreview").classList.remove("show");
+toast("Video uploaded.", "ok"); await loadAll();
+} catch { toast("Video upload failed.", "err"); } finally { btn.disabled = false; btn.textContent = "Upload Video"; }
+});
+
+document.querySelectorAll("[data-fmt]").forEach((btn) => btn.addEventListener("click", () => {
+const ta = $("storyBody"), s = ta.selectionStart, e = ta.selectionEnd, sel = ta.value.slice(s, e);
+const map = { bold: `**${sel || "bold"}**`, italic: `*${sel || "italic"}*`, h2: `\n## ${sel || "Heading"}\n`, quote: `\n> ${sel || "Quote"}\n`, list: `\n- ${sel || "Item"}\n` };
+ta.setRangeText(map[btn.dataset.fmt] || sel, s, e, "end"); ta.focus();
+}));
+
+$("saveStoryBtn").addEventListener("click", async () => {
+const title = $("storyTitle").value.trim(), body = $("storyBody").value.trim();
+if (!title || !body) return toast("Title and body are required.", "err");
+const btn = $("saveStoryBtn"); btn.disabled = true; btn.textContent = "Publishing...";
+try {
+await addDoc(collection(db, "siteStories"), { title, cover: $("storyCover").value.trim(), excerpt: $("storyExcerpt").value.trim(), body, createdAt: serverTimestamp() });
+["storyTitle", "storyCover", "storyExcerpt", "storyBody"].forEach((id) => $(id).value = "");
+toast("Story published.", "ok"); await loadAll();
+} catch { toast("Failed to publish story.", "err"); } finally { btn.disabled = false; btn.textContent = "Publish Story"; }
+});
+
+$("saveContentBtn").addEventListener("click", async () => {
+const btn = $("saveContentBtn"); btn.disabled = true; btn.textContent = "Saving...";
+try {
+await setDoc(doc(db, "siteContent", "home"), { headline: $("contentHeadline").value.trim(), subheadline: $("contentSubheadline").value.trim(), about: $("contentAbout").value.trim(), updatedAt: serverTimestamp() }, { merge: true });
+toast("Site content saved.", "ok");
+} catch { toast("Failed to save content.", "err"); } finally { btn.disabled = false; btn.textContent = "Save Content"; }
+});
+
+const syncColors = () => { $("themePrimaryVal").textContent = $("themePrimary").value.toUpperCase(); $("themeAccentVal").textContent = $("themeAccent").value.toUpperCase(); };
+$("themePrimary").addEventListener("input", syncColors);
+$("themeAccent").addEventListener("input", syncColors);
+document.querySelectorAll(".preset-card").forEach((card) => card.addEventListener("click", () => {
+document.querySelectorAll(".preset-card").forEach((c) => c.classList.remove("selected"));
+card.classList.add("selected");
+$("themePrimary").value = card.dataset.primary;
+$("themeAccent").value = card.dataset.accent;
+$("themeSkyMode").value = card.dataset.mode;
+syncColors();
+}));
+
+$("saveThemeBtn").addEventListener("click", async () => {
+const btn = $("saveThemeBtn"); btn.disabled = true; btn.textContent = "Saving...";
+try {
+const skyMode = $("themeSkyMode").value;
+await setDoc(doc(db, "siteSettings", "theme"), { primary: $("themePrimary").value, accent: $("themeAccent").value, skyMode, updatedAt: serverTimestamp() }, { merge: true });
+$("statTheme").textContent = skyMode.charAt(0).toUpperCase() + skyMode.slice(1);
+toast("Theme saved.", "ok");
+} catch { toast("Failed to save theme.", "err"); } finally { btn.disabled = false; btn.textContent = "Save Theme"; }
 });
 </script>
 </body>

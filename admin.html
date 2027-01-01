@@ -49,7 +49,7 @@ svg{width:18px;height:18px;flex-shrink:0;stroke-width:1.8}
 .nav-item:hover{background:var(--surface-2);color:var(--text)}
 .nav-item.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nav-badge{margin-left:auto;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
-.nav-item.active .nav-badge{background:rgba(37,99,235,.15);color:var(--accent)}
+.nav-item.active .nav-badge{background:var(--accent-soft);color:var(--accent)}
 .sb-foot{padding:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
 .role-chip{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:var(--surface-2)}
 .role-avatar{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
@@ -434,9 +434,7 @@ $("contentAbout").value = c.about || "";
 }
 if (tSnap.exists()) {
 const t = tSnap.data();
-if (t.primary) { $("themePrimary").value = t.primary; $("themePrimaryVal").textContent = t.primary.toUpperCase(); }
-if (t.accent) { $("themeAccent").value = t.accent; $("themeAccentVal").textContent = t.accent.toUpperCase(); }
-if (t.skyMode) { $("themeSkyMode").value = t.skyMode; $("statTheme").textContent = t.skyMode.charAt(0).toUpperCase() + t.skyMode.slice(1); }
+applyTheme(t, true);
 }
 } catch (err) { toast("Failed to load data.", "err"); }
 };
@@ -501,23 +499,18 @@ toast("Site content saved.", "ok");
 } catch { toast("Failed to save content.", "err"); } finally { btn.disabled = false; btn.textContent = "Save Content"; }
 });
 
-const syncColors = () => { $("themePrimaryVal").textContent = $("themePrimary").value.toUpperCase(); $("themeAccentVal").textContent = $("themeAccent").value.toUpperCase(); };
-$("themePrimary").addEventListener("input", syncColors);
-$("themeAccent").addEventListener("input", syncColors);
-document.querySelectorAll(".preset-card").forEach((card) => card.addEventListener("click", () => {
-document.querySelectorAll(".preset-card").forEach((c) => c.classList.remove("selected"));
-card.classList.add("selected");
-$("themePrimary").value = card.dataset.primary;
-$("themeAccent").value = card.dataset.accent;
-$("themeSkyMode").value = card.dataset.mode;
-syncColors();
-}));
+const THEME_STORAGE_KEY = "theadlife_admin_theme";
+  const THEME_PRESETS = { executive: { primary: "#1E3A5F", accent: "#2563EB", skyMode: "light", bg: "#F8FAFC", surface: "#FFFFFF", surface2: "#F1F5F9", border: "#E2E8F0", text: "#0F172A", muted: "#64748B" }, midnight: { primary: "#0F172A", accent: "#3B82F6", skyMode: "dark", bg: "#0B1120", surface: "#0F172A", surface2: "#1E293B", border: "#1E293B", text: "#F8FAFC", muted: "#94A3B8" }, editorial: { primary: "#292524", accent: "#B45309", skyMode: "light", bg: "#FAF8F5", surface: "#FFFFFF", surface2: "#F5F0E8", border: "#E7DFD2", text: "#1C1917", muted: "#78716C" }, teal: { primary: "#134E4A", accent: "#0D9488", skyMode: "light", bg: "#F4F9F9", surface: "#FFFFFF", surface2: "#E6F2F2", border: "#CBD5D5", text: "#0F172A", muted: "#5F7474" } };
+  let activePreset = "executive"; function hexToRgb(h) { const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec((h || "").trim()); return m ? { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) } : { r: 37, g: 99, b: 235 }; } function darkenHex(h, a = 18) { const { r, g, b } = hexToRgb(h); const c = (v) => Math.max(0, Math.min(255, v - a)).toString(16).padStart(2, "0"); return "#" + c(r) + c(g) + c(b); } function resolveMode(m) { return m === "dark" || m === "light" ? m : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+  function applyTheme(cfg = {}, persist = false) { const p = THEME_PRESETS[cfg.preset] || null; if (p) activePreset = cfg.preset; const skyMode = cfg.skyMode || (p ? p.skyMode : "light"); const mode = resolveMode(skyMode); const primary = cfg.primary || (p ? p.primary : "#1E3A5F"); const accent = cfg.accent || (p ? p.accent : (mode === "dark" ? "#3B82F6" : "#2563EB")); const base = (p && p.skyMode === mode) ? p : (mode === "dark" ? THEME_PRESETS.midnight : THEME_PRESETS.executive); const r = document.documentElement; r.setAttribute("data-theme", mode); const rgb = hexToRgb(accent); r.style.setProperty("--bg", base.bg); r.style.setProperty("--surface", base.surface); r.style.setProperty("--surface-2", base.surface2); r.style.setProperty("--border", base.border); r.style.setProperty("--text", base.text); r.style.setProperty("--muted", base.muted); r.style.setProperty("--primary", primary); r.style.setProperty("--accent", accent); r.style.setProperty("--accent-hover", darkenHex(accent, 18)); r.style.setProperty("--accent-soft", "rgba(" + rgb.r + "," + rgb.g + "," + rgb.b + "," + (mode === "dark" ? "0.16" : "0.12") + ")"); if ($("themePrimary")) { $("themePrimary").value = primary; $("themePrimaryVal").textContent = primary.toUpperCase(); } if ($("themeAccent")) { $("themeAccent").value = accent; $("themeAccentVal").textContent = accent.toUpperCase(); } if ($("themeSkyMode")) { $("themeSkyMode").value = skyMode; } if ($("statTheme")) { $("statTheme").textContent = skyMode.charAt(0).toUpperCase() + skyMode.slice(1); } document.querySelectorAll(".preset-card").forEach((c) => c.classList.toggle("selected", c.dataset.preset === activePreset)); if (persist) { try { localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify({ preset: activePreset, primary, accent, skyMode })); } catch {} } }
+  try { const cached = JSON.parse(localStorage.getItem(THEME_STORAGE_KEY) || "null"); if (cached) applyTheme(cached, false); } catch {} const liveTheme = () => applyTheme({ preset: activePreset, primary: $("themePrimary").value, accent: $("themeAccent").value, skyMode: $("themeSkyMode").value }, false); $("themePrimary").addEventListener("input", liveTheme); $("themeAccent").addEventListener("input", liveTheme); $("themeSkyMode").addEventListener("change", liveTheme); document.querySelectorAll(".preset-card").forEach((c) => c.addEventListener("click", () => { activePreset = c.dataset.preset || "executive"; applyTheme({ preset: activePreset, primary: c.dataset.primary, accent: c.dataset.accent, skyMode: c.dataset.mode }, false); }));
+  
 
 $("saveThemeBtn").addEventListener("click", async () => {
 const btn = $("saveThemeBtn"); btn.disabled = true; btn.textContent = "Saving...";
 try {
 const skyMode = $("themeSkyMode").value;
-await setDoc(doc(db, "siteSettings", "theme"), { primary: $("themePrimary").value, accent: $("themeAccent").value, skyMode, updatedAt: serverTimestamp() }, { merge: true });
+const cfg = { preset: activePreset, primary: $("themePrimary").value, accent: $("themeAccent").value, skyMode }; await setDoc(doc(db, "siteSettings", "theme"), { ...cfg, updatedAt: serverTimestamp() }, { merge: true }); applyTheme(cfg, true);
 $("statTheme").textContent = skyMode.charAt(0).toUpperCase() + skyMode.slice(1);
 toast("Theme saved.", "ok");
 } catch { toast("Failed to save theme.", "err"); } finally { btn.disabled = false; btn.textContent = "Save Theme"; }

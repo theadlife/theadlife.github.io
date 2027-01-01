@@ -103,7 +103,7 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}
 .hint{font-size:.8rem;color:var(--muted)}
 .toast{position:fixed;right:20px;bottom:20px;z-index:50;padding:12px 18px;border-radius:12px;background:#0f172a;color:#f8fafc;font:600 .85rem Inter,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .25s ease}
 .toast.show{opacity:1;transform:translateY(0)}
-.hidden{display:none!important}
+.hidden{display:none!important}#appView{display:none}
 .spacer-note{text-align:center;padding:34px 16px;color:var(--muted);font-size:.86rem}
 </style>
 </head>
@@ -258,7 +258,7 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -275,7 +275,7 @@ const CLOUD_NAME = "thead";
 const UPLOAD_PRESET = "adlife_upload";
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const auth = getAuth(app); const persistenceReady = setPersistence(auth, browserSessionPersistence).catch(e => console.error('Session persistence error:', e));
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
@@ -360,30 +360,30 @@ $('emailLoginForm').addEventListener('submit', async e => {
   e.preventDefault();
   $('authError').textContent = '';
   try {
-    await signInWithEmailAndPassword(auth, $('loginEmail').value.trim(), $('loginPassword').value);
+    await persistenceReady; await signInWithEmailAndPassword(auth, $('loginEmail').value.trim(), $('loginPassword').value);
   } catch (err) { $('authError').textContent = err.message; }
 });
 $('googleLoginBtn').addEventListener('click', async () => {
   $('authError').textContent = '';
-  try { await signInWithPopup(auth, googleProvider); }
+  try { await persistenceReady; await signInWithPopup(auth, googleProvider); }
   catch (err) { $('authError').textContent = err.message; }
 });
-$('logoutBtn').addEventListener('click', () => signOut(auth));
+function showLogin() { $('appView').classList.add('hidden'); $('appView').style.display = 'none'; $('authView').classList.remove('hidden'); $('authView').style.display = 'flex'; $('userEmailLabel').textContent = ''; } function showDashboard(user) { $('authView').classList.add('hidden'); $('authView').style.display = 'none'; $('appView').classList.remove('hidden'); $('appView').style.display = 'block'; $('userEmailLabel').textContent = user.email; } $('logoutBtn').addEventListener('click', async () => { try { await signOut(auth); } catch (err) { console.error('Logout error:', err); } finally { $('authError').textContent = ''; $('loginPassword').value = ''; showLogin(); } });
 
 onAuthStateChanged(auth, async user => {
   if (!user) {
-    $('authView').classList.remove('hidden');
-    $('appView').classList.add('hidden');
+    $('authView').classList.remove('hidden'); $('authView').style.display = 'flex';
+    $('appView').classList.add('hidden'); $('appView').style.display = 'none';
     return;
   }
-  if ((user.email || '').toLowerCase() !== ADMIN_EMAIL) {
+  if (!(user && user.email?.toLowerCase() === ADMIN_EMAIL && user.emailVerified)) { showLogin();
     $('authError').textContent = `Access denied for ${user.email}. Admin only (${ADMIN_EMAIL}).`;
     await signOut(auth);
     return;
   }
   $('userEmailLabel').textContent = user.email;
-  $('authView').classList.add('hidden');
-  $('appView').classList.remove('hidden');
+  $('authView').classList.add('hidden'); $('authView').style.display = 'none';
+  $('appView').classList.remove('hidden'); $('appView').style.display = 'block';
   await refreshAll();
   updateSky();
 });

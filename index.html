@@ -117,13 +117,7 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button
-          id="openAddPostBtn"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ocean hover:bg-driftwood text-linen text-xs sm:text-sm font-medium transition-colors shadow-sm"
-        >
-          <span>+ Add Post</span>
-        </button>
+
         <button
           id="mobileNavBtn"
           type="button"
@@ -247,7 +241,7 @@
             <p class="text-xs uppercase tracking-[0.2em] text-ocean font-semibold mb-2">Motion</p>
             <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-driftwood">Short Films &amp; Reels</h2>
           </div>
-          <p class="text-sm text-driftwood/65">Play MP4 clips or add your own video links.</p>
+          <p class="text-sm text-driftwood/65">Play MP4 clips.</p>
         </div>
 
         <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
@@ -268,9 +262,7 @@
             <p class="text-driftwood/75 leading-relaxed mb-4">
               Advertising often rewards volume over stillness. This site is my personal counterbalance: a quiet place to keep essays on positioning, frames from morning walks, and short video studies.
             </p>
-            <p class="text-driftwood/75 leading-relaxed">
-              Use <strong>+ Add Post</strong> anytime to draft new stories, photos, or videos in your browser, then export JSON when you want to bake them directly into <code class="px-1.5 py-0.5 rounded bg-seafoam text-ocean text-xs">index.html</code>.
-            </p>
+
           </div>
           <div class="lg:col-span-5 grid grid-cols-2 gap-4">
             <div class="rounded-2xl bg-seafoam/80 p-5 border border-seaglass/40">
@@ -307,7 +299,7 @@
       </div>
       <div class="flex items-center gap-5 text-xs">
         <a href="https://github.com/theadlife" target="_blank" rel="noopener noreferrer" class="hover:text-ocean transition-colors">GitHub</a>
-        <button id="footerExportBtn" type="button" class="hover:text-ocean transition-colors">Export Data</button>
+
         <a href="#top" class="hover:text-ocean transition-colors">Back to top &uarr;</a>
       </div>
     </div>
@@ -353,107 +345,6 @@
       </div>
       <div class="p-4 sm:p-6 bg-driftwood">
         <video id="videoModalPlayer" controls class="w-full max-h-[65vh] rounded-2xl bg-black"></video>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       3-TAB '+ ADD POST' & EXPORT/COPY JSON MODAL
-       ========================================================= -->
-  <div id="addPostModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="bg-sand border border-driftwood/15 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between gap-4 mb-5">
-        <div>
-          <p class="text-xs uppercase tracking-widest text-ocean font-semibold">Studio</p>
-          <h3 class="font-serif text-3xl font-semibold text-driftwood">Add Post &amp; Export Data</h3>
-        </div>
-        <button id="closeAddPostModal" type="button" class="px-3 py-1.5 rounded-full bg-linen border border-driftwood/15 text-driftwood text-xs font-medium">Close</button>
-      </div>
-
-      <!-- 3 Tabs -->
-      <div class="grid grid-cols-3 gap-2 p-1 rounded-2xl bg-seafoam mb-6 text-xs sm:text-sm font-medium">
-        <button type="button" data-tab="story" class="post-tab py-2 rounded-xl bg-linen text-driftwood shadow-sm">Story</button>
-        <button type="button" data-tab="photo" class="post-tab py-2 rounded-xl text-driftwood/70 hover:text-driftwood">Photo</button>
-        <button type="button" data-tab="video" class="post-tab py-2 rounded-xl text-driftwood/70 hover:text-driftwood">Video</button>
-      </div>
-
-      <form id="addPostForm" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Title / Caption</label>
-          <input id="postTitle" type="text" required placeholder="e.g., Morning Tide & Copywriting" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm focus:outline-none focus:border-ocean" />
-        </div>
-
-        <div id="storyFields" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Category</label>
-              <select id="storyCategory" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm">
-                <option>Advertising</option>
-                <option>Strategy</option>
-                <option>Coast Life</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Read Time</label>
-              <input id="storyReadTime" type="text" value="4 min read" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Excerpt</label>
-            <input id="storyExcerpt" type="text" placeholder="Short summary for the card..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Story Body</label>
-            <textarea id="storyBody" rows="4" placeholder="Write your essay..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm"></textarea>
-          </div>
-        </div>
-
-        <div id="photoFields" class="hidden space-y-4">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Photo URL</label>
-            <input id="photoUrl" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Location / Note</label>
-            <input id="photoLocation" type="text" placeholder="e.g., North Cove, 6:15 AM" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
-          </div>
-        </div>
-
-        <div id="videoFields" class="hidden space-y-4">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Video URL (MP4)</label>
-            <input id="videoUrl" type="url" placeholder="https://.../clip.mp4" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-driftwood/75 mb-1">Poster Image URL (Optional)</label>
-            <input id="videoPoster" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-driftwood/15 text-sm" />
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <button type="submit" class="px-5 py-2.5 rounded-full bg-ocean hover:bg-driftwood text-linen text-sm font-medium transition-colors">
-            Publish to Browser
-          </button>
-          <button type="button" id="resetDefaultDataBtn" class="text-xs text-driftwood/60 hover:text-driftwood underline">
-            Reset Default Posts
-          </button>
-        </div>
-      </form>
-
-      <!-- Export / Copy JSON Tools for baking into index.html -->
-      <div class="mt-7 pt-6 border-t border-driftwood/12 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-semibold uppercase tracking-wider text-driftwood/75">Bake Into index.html (JSON)</span>
-          <div class="flex items-center gap-2">
-            <button type="button" id="copyJsonBtn" class="px-3 py-1.5 rounded-lg bg-linen border border-driftwood/15 text-xs font-medium text-driftwood hover:bg-seafoam">
-              Copy JSON
-            </button>
-            <button type="button" id="downloadJsonBtn" class="px-3 py-1.5 rounded-lg bg-driftwood text-linen text-xs font-medium hover:bg-ocean">
-              Export JSON
-            </button>
-          </div>
-        </div>
-        <textarea id="jsonPreview" readonly rows="5" class="w-full p-3 rounded-xl bg-linen border border-driftwood/15 font-mono text-[11px] text-driftwood/80"></textarea>
       </div>
     </div>
   </div>
@@ -720,7 +611,7 @@
       renderPhotos();
       renderVideos();
       updateStats();
-      syncJsonPreview();
+    
     }
 
     function openModal(id) {
@@ -743,11 +634,9 @@
     document.getElementById('closeStoryModal').addEventListener('click', () => closeModal('storyModal'));
     document.getElementById('closePhotoModal').addEventListener('click', () => closeModal('photoModal'));
     document.getElementById('closeVideoModal').addEventListener('click', () => closeModal('videoModal'));
-    document.getElementById('closeAddPostModal').addEventListener('click', () => closeModal('addPostModal'));
-    document.getElementById('openAddPostBtn').addEventListener('click', () => openModal('addPostModal'));
-    document.getElementById('footerExportBtn').addEventListener('click', () => openModal('addPostModal'));
+  
 
-    ['storyModal', 'photoModal', 'videoModal', 'addPostModal'].forEach((id) => {
+    ['storyModal', 'photoModal', 'videoModal'].forEach((id) => {
       document.getElementById(id).addEventListener('click', (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -761,96 +650,10 @@
       link.addEventListener('click', () => document.getElementById('mobileNav').classList.add('hidden'));
     });
 
-    // Add Post Tabs
-    document.querySelectorAll('.post-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        activeTab = tab.dataset.tab;
-        document.querySelectorAll('.post-tab').forEach((t) => {
-          t.classList.toggle('bg-linen', t === tab);
-          t.classList.toggle('text-driftwood', t === tab);
-          t.classList.toggle('shadow-sm', t === tab);
-          t.classList.toggle('text-driftwood/70', t !== tab);
-        });
-        document.getElementById('storyFields').classList.toggle('hidden', activeTab !== 'story');
-        document.getElementById('photoFields').classList.toggle('hidden', activeTab !== 'photo');
-        document.getElementById('videoFields').classList.toggle('hidden', activeTab !== 'video');
-      });
-    });
+  
+  
 
-    // Add Post Submit
-    document.getElementById('addPostForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('postTitle').value.trim();
-      if (!title) return;
-      const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
-
-      if (activeTab === 'story') {
-        const rawBody = document.getElementById('storyBody').value.trim() || 'A quiet note from The Ad Life.';
-        const paragraphs = rawBody.split(/\n+/).map((p) => `<p>${p}</p>`).join('');
-        siteData.stories.unshift({
-          id: 'story-' + Date.now(),
-          title,
-          category: document.getElementById('storyCategory').value,
-          date: dateStr,
-          readTime: document.getElementById('storyReadTime').value.trim() || '4 min read',
-          excerpt: document.getElementById('storyExcerpt').value.trim() || rawBody.slice(0, 120) + '...',
-          body: paragraphs
-        });
-      } else if (activeTab === 'photo') {
-        const url = document.getElementById('photoUrl').value.trim();
-        if (!url) return showToast('Please enter a photo URL');
-        siteData.photos.unshift({
-          id: 'photo-' + Date.now(),
-          title,
-          location: document.getElementById('photoLocation').value.trim() || 'Coast',
-          url
-        });
-      } else if (activeTab === 'video') {
-        const url = document.getElementById('videoUrl').value.trim();
-        if (!url) return showToast('Please enter a video URL');
-        siteData.videos.unshift({
-          id: 'video-' + Date.now(),
-          title,
-          duration: 'Clip',
-          poster: document.getElementById('videoPoster').value.trim() || '',
-          url
-        });
-      }
-
-      saveData();
-      renderAll();
-      e.target.reset();
-      showToast('Published to browser & updated JSON');
-    });
-
-    document.getElementById('resetDefaultDataBtn').addEventListener('click', () => {
-      siteData = structuredClone(DEFAULT_DATA);
-      saveData();
-      renderAll();
-      showToast('Restored default posts');
-    });
-
-    document.getElementById('copyJsonBtn').addEventListener('click', () => {
-      const textarea = document.getElementById('jsonPreview');
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('JSON copied to clipboard');
-      } catch (err) {
-        showToast('Select and copy JSON manually');
-      }
-    });
-
-    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'theadlife-posts.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Downloaded theadlife-posts.json');
-    });
+  
 
     renderAll();
   </script>
